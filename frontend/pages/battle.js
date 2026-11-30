@@ -1327,7 +1327,7 @@ function Battle() {
     const ratingText = performanceData?.rating?.trim() || '';
     const complexityText = performanceData?.userComplexity ? ` [${performanceData.userComplexity}]` : '';
 
-    const shareText = `I just won a coding battle on CodeArena!\n\nSolved "${problemName}" in ${timeText}${ratingText ? ` - ${ratingText}` : ''}${complexityText}${percentileText}\n\nThink you can beat me? Challenge me!\n\n#CodeArena #CodingBattle #Developer`;
+    const shareText = `I just won a coding battle on CodeTrail!\n\nSolved "${problemName}" in ${timeText}${ratingText ? ` - ${ratingText}` : ''}${complexityText}${percentileText}\n\nThink you can beat me? Challenge me!\n\n#CodeTrail #CodingBattle #Developer`;
 
     const shareUrl = config.frontend_url;
 
@@ -1609,8 +1609,8 @@ function Battle() {
       if (navigator.share) {
         try {
           await navigator.share({
-            title: 'CodeArena Battle Invite',
-            text: 'Challenge me to a live coding battle on CodeArena!',
+            title: 'CodeTrail Battle Invite',
+            text: 'Challenge me to a live coding battle on CodeTrail!',
             url: inviteUrl
           });
           setBattleLinkToast({
@@ -2143,7 +2143,7 @@ function Battle() {
     return (
       <>
         <Head>
-          <title>Private Battle - CodeArena</title>
+          <title>Private Battle - CodeTrail</title>
         </Head>
       <div className="min-h-screen min-h-[100dvh] bg-surface-950 text-white overflow-hidden">
 
@@ -2275,7 +2275,7 @@ function Battle() {
     return (
       <>
         <Head>
-          <title>Joining Battle - CodeArena</title>
+          <title>Joining Battle - CodeTrail</title>
         </Head>
       <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
         <div className="text-center">
@@ -2297,7 +2297,7 @@ function Battle() {
     return (
       <>
         <Head>
-          <title>Waiting Room - CodeArena</title>
+          <title>Waiting Room - CodeTrail</title>
         </Head>
       <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
         {battleLinkToast && (
@@ -2468,7 +2468,7 @@ function Battle() {
       return (
         <>
         <Head>
-          <title>Battle Starting... - CodeArena</title>
+          <title>Battle Starting... - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
           <div className="text-center max-w-lg">
@@ -2527,7 +2527,7 @@ function Battle() {
     return (
       <>
         <Head>
-          <title>Get Ready - CodeArena</title>
+          <title>Get Ready - CodeTrail</title>
         </Head>
       <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
         <div className="text-center max-w-lg px-4">
@@ -2638,7 +2638,7 @@ function Battle() {
     return (
       <>
         <Head>
-          <title>Battle Results - CodeArena</title>
+          <title>Battle Results - CodeTrail</title>
         </Head>
       <div className="min-h-screen bg-surface-950 text-white">
 
@@ -3197,7 +3197,7 @@ function Battle() {
   return (
     <>
       <Head>
-         <title>Battle - CodeArena</title>
+         <title>Battle - CodeTrail</title>
       </Head>
     <div className="h-screen bg-surface-900 text-white flex flex-col overflow-hidden">
       {/* Focus/Copy/Paste/DevTools Warnings */}

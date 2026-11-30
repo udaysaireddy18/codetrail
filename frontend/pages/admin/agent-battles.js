@@ -446,7 +446,7 @@ function AgentBattlesAdminPage() {
   return (
     <>
       <Head>
-        <title>Agent Battles Admin - CodeArena</title>
+        <title>Agent Battles Admin - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

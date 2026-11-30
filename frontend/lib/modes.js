@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Canonical registry of CodeArena game modes / products.
+ * Canonical registry of CodeTrail game modes / products.
  *
  * Single source of truth for the /modes page (pages/modes.js), the PlayMenu
  * dropdown (components/PlayMenu.js), and global search (lib/navCommands.js).
@@ -28,7 +28,7 @@ export const MODES = [
     modesPage: {
       subtitle: 'Sharpen your skills',
       description: 'Quick coding and prompting warm-ups. Keep a streak going between battles, or shake off the rust before one.',
-      features: ['Quick warm-ups', 'Original problems', 'JavaScript, Python, TypeScript', 'No pressure', 'Prompting practice mode'],
+      features: ['Quick warm-ups', 'Original problems', 'JavaScript, Python, TypeScript, Java', 'No pressure', 'Prompting practice mode'],
       cta: 'Start Practicing',
       badge: 'Start Here',
     },
@@ -79,7 +79,7 @@ export const MODES = [
     playMenu: { tagline: 'Build games with AI', badge: 'New' },
     modesPage: {
       subtitle: 'Create with AI',
-      description: 'Turn an idea into a playable game, then share it with the CodeArena community.',
+      description: 'Turn an idea into a playable game, then share it with the CodeTrail community.',
       features: ['AI-assisted creation', 'Playable projects', 'Share with friends', 'Publish to Gallery'],
     },
   },

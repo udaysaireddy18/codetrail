@@ -144,7 +144,7 @@ function FriendsPage() {
   return (
     <>
       <Head>
-        <title>Friends - CodeArena</title>
+        <title>Friends - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

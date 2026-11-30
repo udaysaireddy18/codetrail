@@ -1,5 +1,5 @@
 /**
- * Logger module for CodeArena backend
+ * Logger module for CodeTrail backend
  * Replaces console.log with environment-aware logging
  */
 

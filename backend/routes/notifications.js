@@ -297,7 +297,7 @@ async function handleUnsubscribe(req, res) {
     if (html) {
       res.send(`
         <html>
-          <head><title>Unsubscribed - CodeArena</title></head>
+          <head><title>Unsubscribed - CodeTrail</title></head>
           <body style="font-family: sans-serif; padding: 40px; text-align: center; background: #0f172a; color: white;">
             <h1 style="color: #22c55e;">Successfully Unsubscribed</h1>
             <p>${message}</p>
@@ -310,7 +310,7 @@ async function handleUnsubscribe(req, res) {
             <p style="margin-top: 30px;">
               <a href="${FRONTEND_URL}"
                  style="background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none;">
-                Back to CodeArena
+                Back to CodeTrail
               </a>
             </p>
           </body>

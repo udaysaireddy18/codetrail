@@ -34,10 +34,11 @@ describe('problemsLoader (open problem set)', () => {
     expect(view.tests).toBeUndefined();
     expect(view.compare).toBeUndefined();
     expect(JSON.stringify(view)).not.toContain('"args"');
-    expect(view.runnableLanguages).toEqual(['javascript', 'python', 'typescript']);
+    expect(view.runnableLanguages).toEqual(['javascript', 'python', 'typescript', 'java']);
     expect(view.starterCode.javascript).toContain('function longestWinStreak(results)');
     expect(view.starterCode.python).toContain('def longest_win_streak(results)');
     expect(view.starterCode.typescript).toContain('results: string');
+    expect(view.starterCode.java).toContain('static int longestWinStreak(String results)');
     expect(view.examples[0]).toEqual({ input: 'results = "WWLWWWL"', output: '3' });
     expect(view.testCases[0]).toEqual({ input: '"WWLWWWL"', expected: '3' });
     expect(loader.getByIdForFrontend('win-streak')).toEqual(view);
@@ -54,6 +55,7 @@ describe('problemsLoader (open problem set)', () => {
   test('language rejection only for languages the runner does not have', () => {
     const problem = loader.getById('win-streak');
     expect(loader.getLanguageRejection(problem, 'python')).toBeNull();
+    expect(loader.getLanguageRejection(problem, 'java')).toBeNull();
     expect(loader.getLanguageRejection(problem, 'cobol')).toMatchObject({ languageRestricted: true });
   });
 
@@ -73,6 +75,7 @@ describe('problemsLoader (open problem set)', () => {
     const botService = require('../services/botService');
     expect(botService.getBotSolution('private-one', 'python')).toContain('return 0');
     expect(botService.getBotSolution('win-streak', 'typescript')).toContain('longestWinStreak');
+    expect(botService.getBotSolution('win-streak', 'java')).toContain('class Solution');
     expect(botService.getBotSolution('../etc/passwd', 'python')).toBeNull();
     fs.rmSync(root, { recursive: true, force: true });
   });

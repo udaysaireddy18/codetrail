@@ -64,7 +64,7 @@ const EnhancedFeedbackForm = ({ onSubmit, onClose, battleContext = null, standal
             <CheckCircle className="h-10 w-10 text-white" />
           </motion.div>
           <h2 className="text-3xl font-bold gradient-text mb-4">Thank You!</h2>
-          <p className="text-surface-300 text-lg mb-4">Your feedback helps us make CodeArena better for everyone!</p>
+          <p className="text-surface-300 text-lg mb-4">Your feedback helps us make CodeTrail better for everyone!</p>
           <div className="flex justify-center space-x-1">
             {[...Array(rating)].map((_, i) => (
               <motion.div key={i} initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.3 + i * 0.1 }}>

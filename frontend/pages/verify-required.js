@@ -67,7 +67,7 @@ export default function VerifyRequired() {
   return (
     <>
       <Head>
-        <title>Verify Your Email - CodeArena</title>
+        <title>Verify Your Email - CodeTrail</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 

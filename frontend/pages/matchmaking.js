@@ -135,7 +135,7 @@ function Matchmaking() {
   return (
     <>
       <Head>
-        <title>Quick Match - CodeArena</title>
+        <title>Quick Match - CodeTrail</title>
         <meta name="description" content="Find an opponent in seconds and battle in real-time coding competition. Compete head-to-head with developers at your skill level." />
         <link rel="canonical" href="https://codearena.co/matchmaking" />
       </Head>

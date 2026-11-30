@@ -20,8 +20,8 @@ export default function Terms() {
   return (
     <>
       <Head>
-        <title>Terms of Service - CodeArena</title>
-        <meta name="description" content="Terms of Service for CodeArena. Rules, guidelines, and legal terms for using our competitive coding platform." />
+        <title>Terms of Service - CodeTrail</title>
+        <meta name="description" content="Terms of Service for CodeTrail. Rules, guidelines, and legal terms for using our competitive coding platform." />
         <link rel="canonical" href="https://codearena.co/terms" />
         <meta name="robots" content="index, follow" />
       </Head>
@@ -44,7 +44,7 @@ export default function Terms() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Agreement to Terms</h2>
                 <p className="text-surface-300 leading-relaxed">
-                  These Terms of Service ("Terms") govern your access to and use of CodeArena ("Service," "we," "our," or "us"), including our website, applications, and related services. By accessing or using the service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the service.
+                  These Terms of Service ("Terms") govern your access to and use of CodeTrail ("Service," "we," "our," or "us"), including our website, applications, and related services. By accessing or using the service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the service.
                 </p>
               </section>
 
@@ -63,7 +63,7 @@ export default function Terms() {
                 <h2 className="text-2xl font-bold mb-4">Use of Service</h2>
                 
                 <h3 className="text-xl font-semibold mb-3 text-white">Acceptable Use</h3>
-                <p className="text-surface-300 mb-3">You agree to use CodeArena only for lawful purposes. You agree NOT to:</p>
+                <p className="text-surface-300 mb-3">You agree to use CodeTrail only for lawful purposes. You agree NOT to:</p>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside mb-4">
                   <li>Use cheating, hacking, bots, or automated tools to gain unfair advantages</li>
                   <li>Submit malicious code, viruses, or attempt to exploit system vulnerabilities</li>
@@ -97,7 +97,7 @@ export default function Terms() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Fair Play Policy</h2>
                 <p className="text-surface-300 mb-3">
-                  CodeArena is built on fair competition and integrity. We have <strong>zero tolerance</strong> for:
+                  CodeTrail is built on fair competition and integrity. We have <strong>zero tolerance</strong> for:
                 </p>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside mb-4">
                   <li>Using external AI tools (ChatGPT, GitHub Copilot, etc.) during live battles</li>
@@ -116,7 +116,7 @@ export default function Terms() {
 
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Tournaments</h2>
-                <p className="text-surface-300 mb-3">CodeArena offers bracket-style tournament competitions:</p>
+                <p className="text-surface-300 mb-3">CodeTrail offers bracket-style tournament competitions:</p>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside mb-4">
                   <li><strong>Registration:</strong> You must register before the deadline to participate. Late entries are not accepted</li>
                   <li><strong>Match Commitment:</strong> Once registered, you are expected to show up for your matches. Repeated no-shows may result in tournament bans</li>
@@ -129,7 +129,7 @@ export default function Terms() {
 
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Messaging and Social Features</h2>
-                <p className="text-surface-300 mb-3">CodeArena provides messaging and friend features. You agree to:</p>
+                <p className="text-surface-300 mb-3">CodeTrail provides messaging and friend features. You agree to:</p>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside mb-4">
                   <li>Not use messaging for spam, harassment, or solicitation</li>
                   <li>Not share inappropriate, offensive, or illegal content</li>
@@ -145,7 +145,7 @@ export default function Terms() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Free Access and Fair Use</h2>
                 <p className="text-surface-300 mb-3">
-                  CodeArena is free, including CreatorArena AI generation within a daily fair-use allowance.
+                  CodeTrail is free, including CreatorArena AI generation within a daily fair-use allowance.
                 </p>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside">
                   <li><strong>Fair Use:</strong> AI generations and code execution have daily limits to keep the service available to everyone</li>
@@ -158,7 +158,7 @@ export default function Terms() {
                 
                 <h3 className="text-xl font-semibold mb-3 text-white">Our Content</h3>
                 <p className="text-surface-300 mb-4">
-                  The service, including its original content, features, functionality, design, and branding, is owned by CodeArena and is protected by international copyright, trademark, patent, trade secret, and other intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of our service without express written permission.
+                  The service, including its original content, features, functionality, design, and branding, is owned by CodeTrail and is protected by international copyright, trademark, patent, trade secret, and other intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of our service without express written permission.
                 </p>
 
                 <h3 className="text-xl font-semibold mb-3 text-white">Your Content</h3>
@@ -221,7 +221,7 @@ export default function Terms() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Indemnification</h2>
                 <p className="text-surface-300">
-                  You agree to indemnify, defend, and hold harmless CodeArena and its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from: (a) your use of the Service; (b) your violation of these Terms; (c) your User Content; or (d) your violation of any third-party rights.
+                  You agree to indemnify, defend, and hold harmless CodeTrail and its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from: (a) your use of the Service; (b) your violation of these Terms; (c) your User Content; or (d) your violation of any third-party rights.
                 </p>
               </section>
 
@@ -252,7 +252,7 @@ export default function Terms() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Miscellaneous</h2>
                 <ul className="text-surface-300 space-y-2 list-disc list-inside">
-                  <li><strong>Entire Agreement:</strong> These terms constitute the entire agreement between you and CodeArena</li>
+                  <li><strong>Entire Agreement:</strong> These terms constitute the entire agreement between you and CodeTrail</li>
                   <li><strong>Severability:</strong> If any provision is found unenforceable, the remainder shall remain in effect</li>
                   <li><strong>No Waiver:</strong> Our failure to enforce any right does not waive that right</li>
                   <li><strong>Assignment:</strong> You may not assign these terms without our consent</li>
@@ -269,7 +269,7 @@ export default function Terms() {
                   </a>
                 </p>
                 <address className="text-surface-400 text-sm not-italic mb-4">
-                  CodeArena<br />
+                  CodeTrail<br />
                   447 Sutter St, Ste 506-1440<br />
                   San Francisco, CA 94108
                 </address>
@@ -293,7 +293,7 @@ export default function Terms() {
                 <Link href="/privacy" className="text-surface-400 hover:text-white transition-colors text-sm">Privacy</Link>
               </nav>
               <p className="text-surface-500 text-sm" suppressHydrationWarning>
-                © {new Date().getFullYear()} CodeArena. All rights reserved.
+                © {new Date().getFullYear()} CodeTrail. All rights reserved.
               </p>
             </div>
           </footer>

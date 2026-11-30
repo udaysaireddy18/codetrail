@@ -5,7 +5,7 @@
   "tags": [
     "conditionals"
   ],
-  "description": "CodeArena shows a tier badge next to every rating:\n\n| Rating | Tier |\n|---|---|\n| below 1000 | `Bronze` |\n| 1000 to 1399 | `Silver` |\n| 1400 to 1799 | `Gold` |\n| 1800 to 2199 | `Platinum` |\n| 2200 and above | `Diamond` |\n\nGiven a list of ratings, return the tier for each one, in the same order.",
+  "description": "CodeTrail shows a tier badge next to every rating:\n\n| Rating | Tier |\n|---|---|\n| below 1000 | `Bronze` |\n| 1000 to 1399 | `Silver` |\n| 1400 to 1799 | `Gold` |\n| 1800 to 2199 | `Platinum` |\n| 2200 and above | `Diamond` |\n\nGiven a list of ratings, return the tier for each one, in the same order.",
   "function": {
     "name": "ratingTiers",
     "pythonName": "rating_tiers",

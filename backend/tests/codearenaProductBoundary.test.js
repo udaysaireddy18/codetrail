@@ -80,7 +80,7 @@ describe('CodeArena open edition boundary', () => {
     for (const dir of ['backend', 'shared']) {
       for (const file of walk(path.join(root, dir))) {
         if (!/\.(js|json|md|sql|yml|yaml)$/.test(file)) continue;
-        if (/\/(tests|__tests__)\//.test(file)) continue;
+        if (/(^|[\\/])(tests|__tests__)[\\/]/.test(file)) continue;
         const text = fs.readFileSync(file, 'utf8');
         const match = text.match(markers);
         if (match) offenders.push(`${path.relative(root, file)}: ${match[0]}`);

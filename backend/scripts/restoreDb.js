@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * restoreDb.js - Restore the CodeArena SQLite DB from a backup file.
+ * restoreDb.js - Restore the CodeTrail SQLite DB from a backup file.
  *
  * SAFETY MODEL:
  *   1. Decompress (if .gz) the backup into a temp staging file.

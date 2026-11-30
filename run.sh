@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CodeArena MVP — start backend + frontend for local development
+# CodeTrail MVP — start backend + frontend for local development
 #
 # Usage:
 #   ./run.sh                  # dev servers, open browser, auto dev login (default)
@@ -70,11 +70,11 @@ fi
 
 if [ "$PRODUCTION_MODE" = true ]; then
   export NODE_ENV=production
-  echo "Starting CodeArena MVP (NODE_ENV=production)…"
+  echo "Starting CodeTrail MVP (NODE_ENV=production)…"
   echo "Note: analytics and production-only code paths use production semantics."
 else
   export NODE_ENV=development
-  echo "Starting CodeArena MVP (NODE_ENV=development)…"
+  echo "Starting CodeTrail MVP (NODE_ENV=development)…"
 fi
 
 if [ "$PRODUCTION_MODE" = true ] || [ "$DEV_AUTO_LOGIN" != true ]; then

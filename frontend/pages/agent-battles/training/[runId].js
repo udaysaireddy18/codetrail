@@ -117,7 +117,7 @@ function TrainingRunDetails() {
   return (
     <>
       <Head>
-        <title>Training Run Details - CodeArena</title>
+        <title>Training Run Details - CodeTrail</title>
         <meta name="description" content="View detailed results of your agent training run" />
       </Head>
 

@@ -44,7 +44,7 @@ export default function UnsubscribePage() {
   return (
     <>
       <Head>
-        <title>Unsubscribe - CodeArena</title>
+        <title>Unsubscribe - CodeTrail</title>
       </Head>
       <div className="min-h-screen bg-surface-950 text-white flex flex-col items-center justify-center px-4">
         <Link href="/" className="flex items-center space-x-2 mb-10 opacity-80 hover:opacity-100 transition-opacity">

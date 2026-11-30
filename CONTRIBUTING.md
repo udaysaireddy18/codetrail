@@ -1,4 +1,4 @@
-# Contributing to CodeArena
+# Contributing to CodeTrail
 
 Thanks for helping. The two most useful contributions are bug reports with steps to reproduce, and new problems.
 
@@ -11,17 +11,15 @@ Thanks for helping. The two most useful contributions are bug reports with steps
 ## Adding a problem
 
 1. Read [backend/arena/docs/problems.md](backend/arena/docs/problems.md).
-2. Create `backend/arena/problems/<id>.json` and two reference solutions, `backend/arena/solutions/<id>.js` and `<id>.py`, written independently.
-3. Run `cd backend && npm run validate:problems`. Both references must pass every example and test.
+2. Create `backend/arena/problems/<id>.json` and three reference solutions, `backend/arena/solutions/<id>.js`, `<id>.py` and `<id>.java`, written independently.
+3. Run `cd backend && npm run validate:problems`. All three references must pass every example and test.
 4. Problems must be your own work. Do not copy statements or tests from other sites or from any private problem bank.
 
 ## Adding a language
 
-Players can write Python, JavaScript or TypeScript today. Java, C++ and Go
-are open for contributors, each with a full guide in its issue:
-[Java (#1)](https://github.com/codearena-oss/codearena/issues/1),
-[C++ (#2)](https://github.com/codearena-oss/codearena/issues/2) and
-[Go (#3)](https://github.com/codearena-oss/codearena/issues/3), which is the easiest place to start.
+Players can write Python, JavaScript, TypeScript or Java today. C++ and Go are
+open for contributors: [C++ (#2)](https://github.com/codearena-oss/codearena/issues/2)
+and [Go (#3)](https://github.com/codearena-oss/codearena/issues/3).
 
 ## Running the checks
 

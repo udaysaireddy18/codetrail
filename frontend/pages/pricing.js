@@ -20,10 +20,10 @@ export default function PricingPage() {
   return (
     <>
       <Head>
-        <title>CodeArena Is Free | Practice, Battle, and Create</title>
+        <title>CodeTrail Is Free | Practice, Battle, and Create</title>
         <meta
           name="description"
-          content="CodeArena is free, including coding practice, battles, rankings, tournaments, and a daily CreatorArena AI allowance."
+          content="CodeTrail is free, including coding practice, battles, rankings, tournaments, and a daily CreatorArena AI allowance."
         />
         <link rel="canonical" href="https://codearena.co/pricing" />
       </Head>
@@ -46,7 +46,7 @@ export default function PricingPage() {
               <Sparkles className="h-4 w-4" />
               Free for developers
             </span>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">CodeArena is free to play</h1>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">CodeTrail is free to play</h1>
             <p className="mt-5 text-lg leading-relaxed text-surface-400">
               Practice alone, compete in real time, create with AI, and connect with other developers.
               CreatorArena has a daily generation limit to keep the free service sustainable.
@@ -56,7 +56,7 @@ export default function PricingPage() {
           <div className="mx-auto max-w-2xl">
             <section className="rounded-2xl border-2 border-primary-500 bg-surface-900 p-7 shadow-xl shadow-primary-950/20">
               <div className="mb-6">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-400">CodeArena</p>
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-400">CodeTrail</p>
                 <div className="mt-2 flex items-end gap-2">
                   <span className="text-5xl font-bold">$0</span>
                   <span className="pb-1 text-surface-400">forever</span>

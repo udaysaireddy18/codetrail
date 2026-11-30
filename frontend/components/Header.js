@@ -60,6 +60,7 @@ const Header = ({ transparent = false }) => {
   }, [showMobileMenu]);
 
   const navLinks = [
+    { href: '/academy', label: 'Learn', icon: Lightbulb },
     { href: '/practice', label: 'Practice', icon: Target, requiresAuth: true },
     { href: '/matchmaking', label: 'Battle', icon: Swords, requiresAuth: true },
     { href: '/problems', label: 'Problems', icon: FileCode },
@@ -73,6 +74,7 @@ const Header = ({ transparent = false }) => {
   const mobileNavLinks = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, requiresAuth: true },
+    { href: '/academy', label: 'Learn', icon: Lightbulb },
     { href: '/practice', label: 'Practice', icon: Target, requiresAuth: true },
     { href: '/matchmaking', label: 'Quick Battle', icon: Swords, requiresAuth: true },
     { href: '/problems', label: 'Problem Library', icon: FileCode },

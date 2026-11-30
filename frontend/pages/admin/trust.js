@@ -218,7 +218,7 @@ export default function AdminTrustDashboard() {
   return (
     <>
       <Head>
-        <title>Trust Tier Dashboard - Admin | CodeArena</title>
+        <title>Trust Tier Dashboard - Admin | CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

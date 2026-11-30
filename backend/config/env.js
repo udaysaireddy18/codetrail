@@ -1,5 +1,5 @@
 /**
- * Environment configuration for CodeArena MVP Backend
+ * Environment configuration for CodeTrail MVP Backend
  *
  * Centralized configuration for environment-specific settings
  */

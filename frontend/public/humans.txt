@@ -1,9 +1,9 @@
-/* CodeArena */
+/* CodeTrail */
 
 Site: https://codearena.co
 Contact: support@codearena.co
 
-CodeArena is a developer community for:
+CodeTrail is a developer community for:
 - Coding, SQL, and prompt practice
 - Real-time human coding and prompt battles
 - Friend challenges and rematches

@@ -16,8 +16,8 @@ afterAll(() => {
   process.env = ORIGINAL_ENV
 })
 
-describe('CodeArena deployment URLs', () => {
-  test('uses isolated CodeArena origins in production', () => {
+describe('CodeTrail deployment URLs', () => {
+  test('uses isolated CodeTrail origins in production', () => {
     const urls = loadUrls({ NODE_ENV: 'production' })
 
     expect(urls.FRONTEND_URL).toBe('https://codearena.co')

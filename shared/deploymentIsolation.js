@@ -25,7 +25,7 @@ function isForbiddenUrl(value, env) {
   return fragments.some(fragment => host.includes(fragment))
 }
 
-function enforceCodeArenaProductionUrl(value, variableName, isProduction, env) {
+function enforceCodeTrailProductionUrl(value, variableName, isProduction, env) {
   if (isProduction && isForbiddenUrl(value, env)) {
     throw new Error(`${variableName} must not point at a forbidden host in production`)
   }
@@ -34,5 +34,5 @@ function enforceCodeArenaProductionUrl(value, variableName, isProduction, env) {
 
 module.exports = {
   isForbiddenUrl,
-  enforceCodeArenaProductionUrl
+  enforceCodeTrailProductionUrl
 }

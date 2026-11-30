@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * backupDb.js - Consistent backup of the CodeArena SQLite database.
+ * backupDb.js - Consistent backup of the CodeTrail SQLite database.
  *
  * WHY: There is no backup today. On Railway the DB lives on a volume at
  * process.env.DB_PATH (default /data/data.sqlite). A volume loss = total data

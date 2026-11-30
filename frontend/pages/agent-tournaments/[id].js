@@ -324,7 +324,7 @@ const AgentTournamentDetailsPage = () => {
   return (
     <>
       <Head>
-        <title>{tournament.name} - Agent Tournament - CodeArena</title>
+        <title>{tournament.name} - Agent Tournament - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-surface-950 via-surface-900 to-surface-950 text-white">

@@ -164,8 +164,8 @@ export default function Login() {
   return (
     <>
       <Head>
-        <title>Login - CodeArena</title>
-        <meta name="description" content="Sign in to CodeArena to practice coding and prompting, compete in live battles, create games, and connect with developers." />
+        <title>Login - CodeTrail</title>
+        <meta name="description" content="Sign in to CodeTrail to practice coding and prompting, compete in live battles, create games, and connect with developers." />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
@@ -329,7 +329,7 @@ export default function Login() {
                     {/* Register Link */}
                     <div className="mt-8 text-center">
                       <p className="text-surface-400">
-                        New to CodeArena?{' '}
+                        New to CodeTrail?{' '}
                         <Link
                           href="/register"
                           className="text-primary-400 hover:underline transition-all"

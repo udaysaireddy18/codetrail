@@ -8,7 +8,7 @@ const agentModules = require('../services/agentModules');
 
 const router = express.Router();
 
-// Agent-battle and Centaur operations are intentionally outside the CodeArena
+// Agent-battle and Centaur operations are intentionally outside the CodeTrail
 // consumer boundary. Keep the legacy handlers below dormant until they can be
 // removed with their database schema, but never expose them over HTTP.
 

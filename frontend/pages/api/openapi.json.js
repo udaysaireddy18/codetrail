@@ -8,11 +8,11 @@ export default function handler(req, res) {
   res.status(200).json({
     openapi: "3.0.0",
     info: {
-      title: "CodeArena API",
-      description: "CodeArena API for coding and prompt practice, real-time human battles, rankings, profiles, and community-created games.",
+      title: "CodeTrail API",
+      description: "CodeTrail API for coding and prompt practice, real-time human battles, rankings, profiles, and community-created games.",
       version: "1.0.0",
       contact: {
-        name: "CodeArena Support",
+        name: "CodeTrail Support",
         email: "support@codearena.co",
         url: "https://codearena.co/about"
       },
@@ -144,7 +144,7 @@ export default function handler(req, res) {
       }
     },
     externalDocs: {
-      description: "CodeArena Documentation",
+      description: "CodeTrail Documentation",
       url: "https://codearena.co/about"
     }
   });

@@ -8,7 +8,7 @@ const mockUser = { id: 7, username: 'player' }
 jest.mock('next/router', () => ({ useRouter: () => mockRouter }))
 jest.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser }) }))
 jest.mock('../components/withAuth', () => ({ withAuth: Component => Component }))
-jest.mock('../components/Logo', () => function MockLogo() { return <span>CodeArena</span> })
+jest.mock('../components/Logo', () => function MockLogo() { return <span>CodeTrail</span> })
 jest.mock('../utils/analytics', () => ({ trackViewModes: jest.fn(), trackSelectGameMode: jest.fn() }))
 
 beforeEach(() => {

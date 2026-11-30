@@ -26,6 +26,31 @@ test('a correct Python solution passes', async () => {
   assert.equal(result.status, 'passed')
 })
 
+test('a correct Java solution passes and keeps player console output', async () => {
+  const code = `class Solution {
+    static int longestWinStreak(String results) {
+      System.out.println("debug line");
+      int best = 0;
+      int run = 0;
+      for (int i = 0; i < results.length(); i++) {
+        run = results.charAt(i) == 'W' ? run + 1 : 0;
+        best = Math.max(best, run);
+      }
+      return best;
+    }
+  }`
+  const result = await runTests({ execute: local, problem: streak, language: 'java', code, tests })
+  assert.equal(result.status, 'passed')
+  assert.equal(result.passed, tests.length)
+  assert.match(result.consoleOutput, /debug line/)
+})
+
+test('Java compile errors are not wrong answers', async () => {
+  const code = `class Solution { static int longestWinStreak(String results) { return nope; } }`
+  const result = await runTests({ execute: local, problem: streak, language: 'java', code, tests })
+  assert.equal(result.status, 'compile_error')
+})
+
 test('wrong answers fail per case with expected and actual values', async () => {
   const code = `function longestWinStreak() { return 1 }`
   const result = await runTests({ execute: local, problem: streak, language: 'javascript', code, tests })
@@ -90,6 +115,7 @@ test('the public problem view never includes hidden test data', () => {
     assert.equal(view.compare, undefined)
     assert.ok(view.starterCode.javascript.includes(problem.function.name))
     assert.ok(view.starterCode.python.includes(problem.function.pythonName))
+    assert.ok(view.starterCode.java.includes(problem.function.name))
   }
   assert.equal(problems.length, 45)
 })

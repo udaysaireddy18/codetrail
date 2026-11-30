@@ -90,8 +90,8 @@ function Pagination({ data, onPage, label }) {
 function AccessDenied() {
   return (
     <main className="min-h-screen bg-surface-950 px-6 py-20 text-white">
-      <h1 className="text-2xl font-semibold">CodeArena admin</h1>
-      <p role="alert" className="my-4 text-surface-300">Admin access required. Sign in with an authorized CodeArena account.</p>
+      <h1 className="text-2xl font-semibold">CodeTrail admin</h1>
+      <p role="alert" className="my-4 text-surface-300">Admin access required. Sign in with an authorized CodeTrail account.</p>
       <Link href="/login" className="text-primary-400">Sign in</Link>
     </main>
   )
@@ -123,8 +123,8 @@ function CommunityAdmin({ token }) {
     <main className="min-h-screen bg-surface-950 px-4 py-8 text-white sm:px-8">
       <div className="mx-auto max-w-6xl space-y-6">
         <header>
-          <Link href="/dashboard" className="text-sm text-primary-400">Back to CodeArena</Link>
-          <h1 className="mt-3 text-3xl font-semibold">CodeArena admin</h1>
+          <Link href="/dashboard" className="text-sm text-primary-400">Back to CodeTrail</Link>
+          <h1 className="mt-3 text-3xl font-semibold">CodeTrail admin</h1>
           <p className="mt-2 text-surface-400">Community members, activity, and messaging counts. Read-only; private message content is not shown.</p>
           <nav aria-label="Admin tools" className="mt-4 flex flex-wrap gap-4 text-sm text-primary-400">
             <Link href="/admin/accounts">Account audit</Link>
@@ -209,12 +209,12 @@ function CommunityAdmin({ token }) {
   )
 }
 
-export default function CodeArenaAdminPage() {
+export default function CodeTrailAdminPage() {
   const { user, token, loading } = useAuth()
   const isAdmin = user?.is_admin === true || user?.is_admin === 1
   return (
     <>
-      <Head><title>Community Admin - CodeArena</title><meta name="robots" content="noindex,nofollow" /></Head>
+      <Head><title>Community Admin - CodeTrail</title><meta name="robots" content="noindex,nofollow" /></Head>
       {loading ? <main className="min-h-screen bg-surface-950 px-6 py-20 text-white"><p role="status">Checking admin access...</p></main>
         : !token || !isAdmin ? <AccessDenied /> : <CommunityAdmin key={`${user.id}:${token}`} token={token} />}
     </>

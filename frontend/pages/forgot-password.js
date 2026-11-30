@@ -37,7 +37,7 @@ export default function ForgotPassword() {
   return (
     <>
       <Head>
-        <title>Reset Password - CodeArena</title>
+        <title>Reset Password - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white flex flex-col">
@@ -189,7 +189,7 @@ export default function ForgotPassword() {
                     {/* Register Link */}
                     <div className="mt-8 text-center">
                       <p className="text-surface-400">
-                        New to CodeArena?{' '}
+                        New to CodeTrail?{' '}
                         <Link
                           href="/register"
                           className="text-primary-400 hover:underline transition-all"

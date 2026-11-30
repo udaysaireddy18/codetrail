@@ -57,7 +57,7 @@ describe('avatar routes protect shared Cloudinary assets', () => {
     expect(cloudinary.uploader.upload_stream).not.toHaveBeenCalled()
     expect(cloudinary.uploader.destroy).not.toHaveBeenCalled()
   })
-  test('deletes only the authenticated user’s CodeArena asset', async () => {
+  test('deletes only the authenticated user’s CodeTrail asset', async () => {
     const res = response()
     await remove({ user: { sub: 42 } }, res)
     expect(cloudinary.uploader.destroy).toHaveBeenCalledWith(assetId)

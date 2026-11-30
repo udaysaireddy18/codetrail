@@ -187,9 +187,9 @@ describe('Bug 9: req.user.id shim from decoded.sub', () => {
 });
 
 // =========================================================================
-// CodeArena boundary — behavioral session collection is retired
+// CodeTrail boundary — behavioral session collection is retired
 // =========================================================================
-describe('CodeArena behavioral session boundary', () => {
+describe('CodeTrail behavioral session boundary', () => {
   let app;
   beforeEach(() => {
     jest.clearAllMocks();

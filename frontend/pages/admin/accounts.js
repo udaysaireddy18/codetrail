@@ -152,7 +152,7 @@ export default function AccountAuditAdminPage() {
   return (
     <>
       <Head>
-        <title>Account Audit - CodeArena Admin</title>
+        <title>Account Audit - CodeTrail Admin</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

@@ -13,7 +13,7 @@ afterEach(() => {
   process.env = { ...ORIGINAL_ENV }
 })
 
-describe('CodeArena frontend URL configuration', () => {
+describe('CodeTrail frontend URL configuration', () => {
   test('an explicit backend override wins and loses its trailing slash', () => {
     const config = loadConfig({
       NODE_ENV: 'test',

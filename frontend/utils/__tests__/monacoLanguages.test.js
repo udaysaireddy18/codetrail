@@ -5,14 +5,14 @@ const {
   getLanguageRuntimeName,
 } = require('../languages');
 const {
-  applyCodeArenaMonacoLanguage,
+  applyCodeTrailMonacoLanguage,
   getMonacoLanguage,
   hasMonacoLanguageLoader,
   MONACO_LANGUAGE_LOADERS,
 } = require('../monacoLanguages');
 
 describe('Monaco language support', () => {
-  test('every selectable CodeArena language maps to a loadable Monaco contribution', () => {
+  test('every selectable CodeTrail language maps to a loadable Monaco contribution', () => {
     for (const language of LANGUAGES) {
       expect(getMonacoLanguage(language.id)).not.toBe('plaintext');
       expect(hasMonacoLanguageLoader(language.id)).toBe(true);
@@ -20,7 +20,7 @@ describe('Monaco language support', () => {
     }
   });
 
-  test('every selectable CodeArena language has visible editor metadata', () => {
+  test('every selectable CodeTrail language has visible editor metadata', () => {
     for (const language of LANGUAGES) {
       expect(language.runtime).toBe(getLanguageRuntimeName(language.id));
       expect(language.extension).toBe(getLanguageFileExtension(language.id));
@@ -52,7 +52,7 @@ describe('Monaco language support', () => {
     const monaco = { editor: { setModelLanguage: jest.fn() } };
     const requestRef = { current: 1 };
 
-    const first = applyCodeArenaMonacoLanguage(editor, monaco, 'made-up-language', requestRef);
+    const first = applyCodeTrailMonacoLanguage(editor, monaco, 'made-up-language', requestRef);
     requestRef.current += 1;
     const result = await first;
 
@@ -65,7 +65,7 @@ describe('Monaco language support', () => {
     const editor = { getModel: jest.fn(() => model) };
     const monaco = { editor: { setModelLanguage: jest.fn() } };
 
-    await expect(applyCodeArenaMonacoLanguage(editor, monaco, 'made-up-language')).resolves.toBe('plaintext');
+    await expect(applyCodeTrailMonacoLanguage(editor, monaco, 'made-up-language')).resolves.toBe('plaintext');
     expect(monaco.editor.setModelLanguage).toHaveBeenCalledWith(model, 'plaintext');
   });
 });

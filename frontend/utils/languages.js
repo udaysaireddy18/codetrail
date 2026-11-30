@@ -1,4 +1,4 @@
-// Centralized language configuration for CodeArena.
+// Centralized language configuration for CodeTrail.
 // All language definitions should be imported from here.
 
 export const LANGUAGE_TO_MONACO = {
@@ -102,7 +102,7 @@ export const LANGUAGES = [
 // Languages the open edition's runner supports. Pickers must come from here
 // (or from a problem's runnableLanguages); LANGUAGES stays wider only so that
 // historical battles in other languages still get display names.
-export const LAUNCH_LANGUAGE_IDS = ['javascript', 'python', 'typescript'];
+export const LAUNCH_LANGUAGE_IDS = ['javascript', 'python', 'typescript', 'java'];
 export const LAUNCH_LANGUAGES = LANGUAGES.filter(lang => LAUNCH_LANGUAGE_IDS.includes(lang.id));
 
 // Pick the languages a problem can run in, in picker order

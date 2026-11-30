@@ -273,7 +273,7 @@ router.post('/evaluate', authMiddleware, async (req, res) => {
       const globalLimitReached = promptQuota.reason === 'global_limit';
       return res.status(429).json({
         error: globalLimitReached
-          ? 'CodeArena has reached today\'s prompt-evaluation capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s prompt-evaluation capacity. Please try again tomorrow.'
           : `Daily fair-use limit reached (${dailyLimit} prompt evaluations). Try again tomorrow.`,
         limitReached: true,
         globalLimitReached,

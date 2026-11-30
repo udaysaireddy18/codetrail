@@ -207,7 +207,7 @@ export default function PromptPractice() {
   return (
     <div className="min-h-screen bg-surface-950 text-white">
       <Head>
-        <title>Prompt Warm-up - CodeArena</title>
+        <title>Prompt Warm-up - CodeTrail</title>
         <meta name="description" content="Practice writing prompts against clear targets and see how the output scores." />
         <link rel="canonical" href="https://codearena.co/practice?mode=prompting" />
       </Head>

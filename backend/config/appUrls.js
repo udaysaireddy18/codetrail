@@ -1,5 +1,5 @@
 const {
-  enforceCodeArenaProductionUrl
+  enforceCodeTrailProductionUrl
 } = require('../../shared/deploymentIsolation')
 
 const isProduction = process.env.NODE_ENV === 'production'
@@ -17,13 +17,13 @@ function normalizeBaseUrl(value, fallback) {
   return normalized || fallback
 }
 
-const FRONTEND_URL = enforceCodeArenaProductionUrl(
+const FRONTEND_URL = enforceCodeTrailProductionUrl(
   normalizeBaseUrl(process.env.FRONTEND_URL, DEFAULT_FRONTEND_URL),
   'FRONTEND_URL',
   isProduction
 )
 
-const BACKEND_URL = enforceCodeArenaProductionUrl(
+const BACKEND_URL = enforceCodeTrailProductionUrl(
   normalizeBaseUrl(
     process.env.BACKEND_URL || process.env.API_BASE_URL || process.env.API_URL,
     DEFAULT_BACKEND_URL

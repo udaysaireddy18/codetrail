@@ -86,8 +86,8 @@ function GalleryPage() {
   return (
     <>
       <Head>
-        <title>Game Gallery - CodeArena</title>
-        <meta name="description" content="Play and vote on games created by the CodeArena community." />
+        <title>Game Gallery - CodeTrail</title>
+        <meta name="description" content="Play and vote on games created by the CodeTrail community." />
       </Head>
       <div className="min-h-screen bg-surface-950 text-white">
         <header className="px-4 sm:px-6 py-3 border-b border-surface-800/50 bg-surface-950/80 backdrop-blur-md flex items-center justify-between">

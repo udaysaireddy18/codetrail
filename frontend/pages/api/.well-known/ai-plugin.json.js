@@ -7,10 +7,10 @@ export default function handler(req, res) {
 
   res.status(200).json({
     schema_version: "v1",
-    name_for_human: "CodeArena",
+    name_for_human: "CodeTrail",
     name_for_model: "codearena",
     description_for_human: "Practice coding and prompting, compete in real-time human battles, and create with a developer community.",
-    description_for_model: "CodeArena is a developer practice and competition community. Developers practice coding and prompting, compete in live 1v1 coding or prompt battles, challenge friends, join human tournaments, climb ELO rankings, and create or play community coding games.",
+    description_for_model: "CodeTrail is a developer practice and competition community. Developers practice coding and prompting, compete in live 1v1 coding or prompt battles, challenge friends, join human tournaments, climb ELO rankings, and create or play community coding games.",
     auth: {
       type: "none"
     },

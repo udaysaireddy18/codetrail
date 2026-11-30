@@ -13,7 +13,7 @@ export default function Custom500() {
   return (
     <>
       <Head>
-        <title>500 - Server Error | CodeArena</title>
+        <title>500 - Server Error | CodeTrail</title>
         <meta name="description" content="Something went wrong on our end." />
       </Head>
 

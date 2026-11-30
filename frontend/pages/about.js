@@ -18,16 +18,16 @@ export default function About() {
   return (
     <div className="min-h-screen bg-surface-950 text-white">
       <Head>
-        <title>About CodeArena | Practice, Compete, Create</title>
-        <meta name="description" content="CodeArena is a developer community for coding and prompt practice, live battles, tournaments, friends, and community-created games." />
+        <title>About CodeTrail | Practice, Compete, Create</title>
+        <meta name="description" content="CodeTrail is a developer community for coding and prompt practice, live battles, tournaments, friends, and community-created games." />
         <link rel="canonical" href="https://codearena.co/about" />
       </Head>
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <section className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-primary-400">About CodeArena</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-primary-400">About CodeTrail</p>
           <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">The developer community that makes practice social.</h1>
-          <p className="mt-6 text-lg leading-8 text-surface-300">CodeArena brings solo practice, live competition, friends, and community creation into one focused place. Start with a coding problem or prompt, then test your skill against people you know, or meet your next rival.</p>
+          <p className="mt-6 text-lg leading-8 text-surface-300">CodeTrail brings solo practice, live competition, friends, and community creation into one focused place. Start with a coding problem or prompt, then test your skill against people you know, or meet your next rival.</p>
         </section>
 
         <section className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +42,7 @@ export default function About() {
 
         <section className="mt-14 rounded-2xl border border-primary-500/20 bg-primary-500/5 p-8 sm:flex sm:items-center sm:justify-between sm:gap-8">
           <div><h2 className="font-display text-2xl font-bold">Ready to enter the arena?</h2><p className="mt-2 text-surface-300">Practice solo or challenge another developer.</p></div>
-          <Link href="/register" className="mt-6 inline-flex rounded-xl bg-primary-500 px-6 py-3 font-semibold text-surface-950 transition hover:bg-primary-400 sm:mt-0">Join CodeArena</Link>
+          <Link href="/register" className="mt-6 inline-flex rounded-xl bg-primary-500 px-6 py-3 font-semibold text-surface-950 transition hover:bg-primary-400 sm:mt-0">Join CodeTrail</Link>
         </section>
       </main>
       <Footer />

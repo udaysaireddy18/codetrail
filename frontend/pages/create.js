@@ -433,7 +433,7 @@ function CreatePage() {
   return (
     <>
       <Head>
-        <title>Create a Game - CodeArena</title>
+        <title>Create a Game - CodeTrail</title>
         <meta name="description" content="Create playable browser games with AI. Describe your game idea and watch it come to life." />
       </Head>
       <div className="min-h-screen bg-surface-950 text-white">

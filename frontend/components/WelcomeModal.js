@@ -11,7 +11,7 @@ import { config } from '../config/env';
 const tutorialSlides = [
   {
     id: 1,
-    title: "Welcome to CodeArena",
+    title: "Welcome to CodeTrail",
     subtitle: "Where developers become champions",
     description: "Practice coding and AI prompting, compete in real-time battles, build and share challenges, and connect with other developers.",
     icon: Swords,
@@ -114,7 +114,7 @@ export default function WelcomeModal({ isOpen, onClose, onComplete, onStepChange
       return;
     }
 
-    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'system'];
+    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'codetrail', 'system'];
     if (reserved.includes(username.toLowerCase())) {
       setUsernameError('This username is reserved');
       setUsernameSuccess(false);
@@ -431,7 +431,7 @@ export default function WelcomeModal({ isOpen, onClose, onComplete, onStepChange
                   {/* Logo & Icon for tutorial slides */}
                   <motion.div variants={iconVariants} className="flex justify-center mb-6">
                     {slide.id === 1 ? (
-                      // First tutorial slide: Show CodeArena logo prominently
+                      // First tutorial slide: Show CodeTrail logo prominently
                       <div className="flex flex-col items-center">
                         <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center shadow-lg shadow-primary-500/30 mb-3">
                           <Code2 className="h-10 w-10 sm:h-12 sm:w-12 text-white" />
@@ -442,7 +442,7 @@ export default function WelcomeModal({ isOpen, onClose, onComplete, onStepChange
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.3 }}
                         >
-                          CodeArena
+                          CodeTrail
                         </motion.span>
                       </div>
                     ) : (

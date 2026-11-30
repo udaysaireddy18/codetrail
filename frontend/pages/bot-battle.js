@@ -328,7 +328,7 @@ function BotBattlePage() {
   return (
     <>
       <Head>
-        <title>Practice vs Bot - CodeArena</title>
+        <title>Practice vs Bot - CodeTrail</title>
         <meta name="description" content="Practice coding against AI opponents of varying difficulty" />
       </Head>
 

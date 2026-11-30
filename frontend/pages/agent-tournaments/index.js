@@ -106,7 +106,7 @@ const AgentTournamentsPage = () => {
   return (
     <>
       <Head>
-        <title>Agent Tournaments - CodeArena</title>
+        <title>Agent Tournaments - CodeTrail</title>
         <meta name="description" content="Compete in AI agent coding tournaments" />
       </Head>
 

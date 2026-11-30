@@ -1,6 +1,6 @@
-# CodeArena
+# CodeTrail
 
-CodeArena is a developer community for practicing coding and prompting, competing in real-time human battles, and creating coding games.
+CodeTrail is a developer community for practicing coding and prompting, competing in real-time human battles, and creating coding games.
 
 ## Core experiences
 
@@ -13,6 +13,6 @@ CodeArena is a developer community for practicing coding and prompting, competin
 - CreatorArena: https://codearena.co/create
 - Community gallery: https://codearena.co/gallery
 
-CodeArena also supports friend challenges, rematches, profiles, messages, presence, notifications, and battle history.
+CodeTrail also supports friend challenges, rematches, profiles, messages, presence, notifications, and battle history.
 
 Support: support@codearena.co

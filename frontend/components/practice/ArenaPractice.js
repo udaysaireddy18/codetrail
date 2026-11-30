@@ -590,7 +590,7 @@ export default function ArenaPractice() {
   return (
     <div className="min-h-screen bg-surface-950 text-white">
       <Head>
-        <title>Warm-up - CodeArena</title>
+        <title>Warm-up - CodeTrail</title>
         <meta name="description" content="Quick coding warm-ups between battles. Pick a problem, run the tests, keep your streak alive." />
         <link rel="canonical" href="https://codearena.co/practice" />
       </Head>

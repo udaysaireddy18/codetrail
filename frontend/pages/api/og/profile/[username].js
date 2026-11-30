@@ -303,7 +303,7 @@ export default async function handler(req) {
                   display: 'flex',
                 }}
               >
-                CodeArena
+                CodeTrail
               </span>
             </div>
             <div style={{ fontSize: 28, color: '#64748b', display: 'flex' }}>

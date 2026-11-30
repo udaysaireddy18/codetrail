@@ -391,7 +391,7 @@ router.delete('/:id/register', authMiddleware, async (req, res, next) => {
 /**
  * POST /api/tournaments
  * Create a new tournament
- * - Public tournaments: Admin/CodeArena hosted
+ * - Public tournaments: Admin/CodeTrail hosted
  * - Private tournaments: Any authenticated user can create
  */
 router.post('/', authMiddleware, async (req, res, next) => {
@@ -417,14 +417,14 @@ router.post('/', authMiddleware, async (req, res, next) => {
       });
     }
 
-    // Public tournaments are CodeArena/admin hosted (they appear in the global listing and
+    // Public tournaments are CodeTrail/admin hosted (they appear in the global listing and
     // can be access-restricted if paid consumer plans are enabled). A non-admin must create
     // a PRIVATE tournament instead so authenticated users cannot spam the public list.
     if (!isPrivate) {
       const creator = await db.getUserById(userId);
       if (!creator || creator.is_admin !== 1) {
         return res.status(403).json({
-          error: 'Public tournaments are hosted by CodeArena. Create a private tournament instead.'
+          error: 'Public tournaments are hosted by CodeTrail. Create a private tournament instead.'
         });
       }
     }

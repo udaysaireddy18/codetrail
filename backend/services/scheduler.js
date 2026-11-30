@@ -1,6 +1,6 @@
 /**
- * Scheduler Service for CodeArena
- * Handles CodeArena's social reminders and routine data cleanup.
+ * Scheduler Service for CodeTrail
+ * Handles CodeTrail's social reminders and routine data cleanup.
  */
 
 const cron = require('node-cron');

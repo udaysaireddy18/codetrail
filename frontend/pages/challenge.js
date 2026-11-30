@@ -694,7 +694,7 @@ function ArenaChallenge() {
   return (
     <>
       <Head>
-        <title>Arena Challenge - CodeArena</title>
+        <title>Arena Challenge - CodeTrail</title>
         <meta name="description" content="Complete this week's coding challenge and compete for the fastest time!" />
       </Head>
 

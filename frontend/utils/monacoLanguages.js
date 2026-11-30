@@ -392,7 +392,7 @@ export function ensureMonacoLanguage(monaco, language) {
   });
 }
 
-export function applyCodeArenaMonacoLanguage(editor, monaco, language, requestRef) {
+export function applyCodeTrailMonacoLanguage(editor, monaco, language, requestRef) {
   if (!editor || !monaco) return Promise.resolve(null);
 
   const monacoLanguage = getMonacoLanguage(language);

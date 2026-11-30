@@ -1,6 +1,6 @@
 const { v4: uuidv4 } = require('uuid')
 
-// Keep assets isolated even when CodeArena shares a Cloudinary account.
+// Keep assets isolated even when CodeTrail shares a Cloudinary account.
 const AVATAR_FOLDER = 'codearena-consumer-avatars'
 const USER_ID_PATTERN = /^[a-zA-Z0-9_-]+$/
 const AVATAR_UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/

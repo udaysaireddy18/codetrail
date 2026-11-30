@@ -202,7 +202,7 @@ function Analytics() {
   return (
     <>
       <Head>
-        <title>Analytics - CodeArena</title>
+        <title>Analytics - CodeTrail</title>
         <meta name="description" content="Track your coding performance and improvement" />
       </Head>
 

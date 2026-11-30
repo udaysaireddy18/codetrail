@@ -455,7 +455,7 @@ router.get('/check-username/:username?', checkUsernameLimiter, async (req, res, 
     }
 
     // Check reserved usernames
-    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'system'];
+    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'codetrail', 'system'];
     if (reserved.includes(username.toLowerCase())) {
       logger.info('[AUTH] Reserved username');
       return res.json({ available: false, reason: 'This username is reserved' });
@@ -519,7 +519,7 @@ router.post('/register', chains.register, async (req, res, next) => {
     }
 
     // Check reserved usernames
-    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'system'];
+    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'codetrail', 'system'];
     if (reserved.includes(username.toLowerCase())) {
       return res.status(400).json({ error: 'This username is reserved' });
     }
@@ -657,16 +657,16 @@ router.post('/register', chains.register, async (req, res, next) => {
 
     const emailResult = await sendEmail({
       to: email,
-      subject: 'Verify your CodeArena email',
-      text: `Welcome to CodeArena! Please verify your email by visiting: ${verifyUrl}\n\nThis link expires in 24 hours.`,
+      subject: 'Verify your CodeTrail email',
+      text: `Welcome to CodeTrail! Please verify your email by visiting: ${verifyUrl}\n\nThis link expires in 24 hours.`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #0f172a 0%, #581c87 100%); padding: 30px; text-align: center;">
-            <h1 style="color: #22d3ee; margin: 0;">CodeArena</h1>
+            <h1 style="color: #22d3ee; margin: 0;">CodeTrail</h1>
           </div>
           <div style="padding: 30px; background: #1e293b; color: #e2e8f0;">
             <h2 style="color: #ffffff; margin-top: 0;">Welcome, ${username}!</h2>
-            <p>Thanks for signing up for CodeArena. Please verify your email address to unlock all features:</p>
+            <p>Thanks for signing up for CodeTrail. Please verify your email address to unlock all features:</p>
             <div style="text-align: center; margin: 30px 0;">
               <a href="${verifyUrl}" style="background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
                 Verify Email
@@ -675,7 +675,7 @@ router.post('/register', chains.register, async (req, res, next) => {
             <p style="color: #94a3b8; font-size: 14px;">This link expires in 24 hours. If you didn't create this account, you can safely ignore this email.</p>
           </div>
           <div style="padding: 20px; background: #0f172a; text-align: center; color: #64748b; font-size: 12px;">
-            <p>CodeArena - Competitive Coding Battles</p>
+            <p>CodeTrail - Competitive Coding Battles</p>
           </div>
         </div>
       `
@@ -787,12 +787,12 @@ router.post('/resend-verification', async (req, res, next) => {
 
     const emailResult = await sendEmail({
       to: email,
-      subject: 'Verify your CodeArena email',
+      subject: 'Verify your CodeTrail email',
       text: `Please verify your email by visiting: ${verifyUrl}\n\nThis link expires in 24 hours.`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #0f172a 0%, #581c87 100%); padding: 30px; text-align: center;">
-            <h1 style="color: #22d3ee; margin: 0;">CodeArena</h1>
+            <h1 style="color: #22d3ee; margin: 0;">CodeTrail</h1>
           </div>
           <div style="padding: 30px; background: #1e293b; color: #e2e8f0;">
             <h2 style="color: #ffffff; margin-top: 0;">Verify Your Email</h2>
@@ -805,7 +805,7 @@ router.post('/resend-verification', async (req, res, next) => {
             <p style="color: #94a3b8; font-size: 14px;">This link expires in 24 hours.</p>
           </div>
           <div style="padding: 20px; background: #0f172a; text-align: center; color: #64748b; font-size: 12px;">
-            <p>CodeArena - Competitive Coding Battles</p>
+            <p>CodeTrail - Competitive Coding Battles</p>
           </div>
         </div>
       `
@@ -1703,7 +1703,7 @@ router.put('/me', authMiddleware, chains.updateProfile, async (req, res, next) =
         });
       }
 
-      const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'system'];
+      const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'codetrail', 'system'];
       if (reserved.includes(username.toLowerCase())) {
         return res.status(400).json({ error: 'This username is reserved' });
       }
@@ -1866,12 +1866,12 @@ router.post('/forgot-password', forgotPasswordLimiter, chains.forgotPassword, as
     logger.info('[FORGOT-PASSWORD] RESEND_API_KEY set:', !!process.env.RESEND_API_KEY);
     const emailResult = await sendEmail({
       to: user.email,
-      subject: 'Reset your CodeArena password',
+      subject: 'Reset your CodeTrail password',
       text: `Reset your password by visiting: ${resetUrl}\n\nThis link expires in 1 hour.`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #0f172a 0%, #581c87 100%); padding: 30px; text-align: center;">
-            <h1 style="color: #22d3ee; margin: 0;">CodeArena</h1>
+            <h1 style="color: #22d3ee; margin: 0;">CodeTrail</h1>
           </div>
           <div style="padding: 30px; background: #1e293b; color: #e2e8f0;">
             <h2 style="color: #ffffff; margin-top: 0;">Reset Your Password</h2>
@@ -1884,7 +1884,7 @@ router.post('/forgot-password', forgotPasswordLimiter, chains.forgotPassword, as
             <p style="color: #94a3b8; font-size: 14px;">This link expires in 1 hour. If you didn't request this, you can safely ignore this email.</p>
           </div>
           <div style="padding: 20px; background: #0f172a; text-align: center; color: #64748b; font-size: 12px;">
-            <p>CodeArena - Competitive Coding Battles</p>
+            <p>CodeTrail - Competitive Coding Battles</p>
           </div>
         </div>
       `
@@ -2628,7 +2628,7 @@ router.post('/2fa/setup', authMiddleware, async (req, res, next) => {
     const secret = generateSecret(); // 160 bits = 20 bytes
 
     // Generate otpauth URL for QR code
-    const otpauthUrl = generateURI({ secret, issuer: 'CodeArena', account: userEmail });
+    const otpauthUrl = generateURI({ secret, issuer: 'CodeTrail', account: userEmail });
 
     // Generate QR code as data URL (high error correction for better scanning)
     const qrCode = await QRCode.toDataURL(otpauthUrl, {

@@ -80,19 +80,19 @@ function GameModes() {
   return (
     <div className="min-h-[100dvh] bg-surface-950 text-white">
       <Head>
-        <title>Game Modes - CodeArena</title>
+        <title>Game Modes - CodeTrail</title>
         <meta name="description" content="Choose solo coding and prompt practice, bot battles, multiplayer matches, tournaments, or CreatorArena." />
         <link rel="canonical" href="https://codearena.co/modes" />
       </Head>
       <header className="border-b border-surface-800">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6" aria-label="Page navigation">
-          <Link href="/dashboard" aria-label="CodeArena dashboard"><Logo /></Link>
+          <Link href="/dashboard" aria-label="CodeTrail dashboard"><Logo /></Link>
           <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm text-surface-300 hover:text-white"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Dashboard</Link>
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-8 sm:px-6 sm:pt-10 lg:pb-12">
         <div className="mb-8">
-          <p className="mb-2 text-sm font-medium text-primary-400">Play CodeArena</p>
+          <p className="mb-2 text-sm font-medium text-primary-400">Play CodeTrail</p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">What do you want to play?</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-surface-400">Practice on your own, challenge someone, or make something to share.</p>
         </div>

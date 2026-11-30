@@ -383,7 +383,7 @@ function PromptBattlePage() {
   return (
     <>
       <Head>
-        <title>Prompt Battle (Beta) | CodeArena</title>
+        <title>Prompt Battle (Beta) | CodeTrail</title>
       </Head>
       {(phase === 'setup' || phase === 'searching') && <div className="min-h-screen bg-surface-950 text-white">
         <div className="min-h-screen flex flex-col">

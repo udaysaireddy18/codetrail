@@ -67,8 +67,8 @@ export default function CreateTournamentModal({ isOpen, onClose }) {
     if (createdTournament?.inviteUrl && navigator.share) {
       try {
         await navigator.share({
-          title: `Join my CodeArena Tournament: ${name}`,
-          text: `I'm hosting a coding battle! Join me at CodeArena.`,
+          title: `Join my CodeTrail Tournament: ${name}`,
+          text: `I'm hosting a coding battle! Join me at CodeTrail.`,
           url: createdTournament.inviteUrl
         });
       } catch (err) {

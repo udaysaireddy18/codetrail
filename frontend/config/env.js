@@ -1,11 +1,11 @@
 /**
- * Simple environment configuration for CodeArena MVP
+ * Simple environment configuration for CodeTrail MVP
  * 
  * Environment is set server-side and passed to client via Next.js
  */
 
 const {
-  enforceCodeArenaProductionUrl
+  enforceCodeTrailProductionUrl
 } = require('../../shared/deploymentIsolation')
 
 // Get environment from server-side data or fallback
@@ -32,7 +32,7 @@ const normalizeBaseUrl = value => String(value || '').trim().replace(/\/+$/, '')
 
 const rawBackendUrl =
   typeof process !== 'undefined'
-    ? enforceCodeArenaProductionUrl(
+    ? enforceCodeTrailProductionUrl(
       normalizeBaseUrl(process.env.NEXT_PUBLIC_BACKEND_URL),
       'NEXT_PUBLIC_BACKEND_URL',
       environment === 'production'
@@ -41,7 +41,7 @@ const rawBackendUrl =
 
 const rawFrontendUrl =
   typeof process !== 'undefined'
-    ? enforceCodeArenaProductionUrl(
+    ? enforceCodeTrailProductionUrl(
       normalizeBaseUrl(process.env.NEXT_PUBLIC_FRONTEND_URL),
       'NEXT_PUBLIC_FRONTEND_URL',
       environment === 'production'
@@ -95,7 +95,7 @@ export const config = {
   get frontend_url() {
     return resolveFrontendUrl()
   },
-  // Feature flags. Centaur is not part of the CodeArena consumer product.
+  // Feature flags. Centaur is not part of the CodeTrail consumer product.
   features: {
     centaur: false
   },

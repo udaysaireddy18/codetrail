@@ -10,7 +10,7 @@ const logger = require('../utils/logger');
 const { getComplexityPercentile } = require('../utils/complexityRank');
 const { getConsumerFairUseLimit } = require('../../shared/codearenaProductMode');
 
-// CodeArena keeps lightweight feedback collection and deterministic complexity
+// CodeTrail keeps lightweight feedback collection and deterministic complexity
 // feedback. Behavioral session capture and standalone AI coaching/review were
 // retired and are deliberately unreachable.
 const DISABLED_COACH_PATHS = [
@@ -1947,7 +1947,7 @@ router.post('/complexity', authMiddleware, aiLimiter, async (req, res) => {
       const globalLimitReached = quota.reason === 'global_limit';
       return res.status(429).json({
         error: globalLimitReached
-          ? 'CodeArena has reached today\'s AI-analysis capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s AI-analysis capacity. Please try again tomorrow.'
           : `Daily fair-use limit reached (${userLimit} complexity analyses). Try again tomorrow.`,
         success: false,
         limitReached: true,

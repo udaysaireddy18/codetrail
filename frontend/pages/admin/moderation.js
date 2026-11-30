@@ -782,7 +782,7 @@ export default function AdminModerationPage() {
   return (
     <>
       <Head>
-        <title>Admin Moderation - CodeArena</title>
+        <title>Admin Moderation - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">
@@ -1679,7 +1679,7 @@ export default function AdminModerationPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold">Ban @{banModal.username}</h3>
-                  <p className="text-sm text-surface-400">This will prevent them from accessing CodeArena</p>
+                  <p className="text-sm text-surface-400">This will prevent them from accessing CodeTrail</p>
                 </div>
               </div>
 

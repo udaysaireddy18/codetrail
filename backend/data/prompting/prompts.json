@@ -420,7 +420,7 @@
       "Give the AI two or three things the voice must never do.",
       "Set a hard length limit."
     ],
-    "examplePrompt": "Write the welcome email for someone who just created a CodeArena account. Goal: get them into a 10-minute warm-up today. Under 150 words. Subject line plus body. Voice: a friendly senior engineer, no exclamation marks, no 'excited', no emojis. Mention exactly one next action with a link placeholder, one alternative for people who prefer solo practice, and one honest reason to return tomorrow (the daily warm-up resets). Sign off as the team.",
+    "examplePrompt": "Write the welcome email for someone who just created a CodeTrail account. Goal: get them into a 10-minute warm-up today. Under 150 words. Subject line plus body. Voice: a friendly senior engineer, no exclamation marks, no 'excited', no emojis. Mention exactly one next action with a link placeholder, one alternative for people who prefer solo practice, and one honest reason to return tomorrow (the daily warm-up resets). Sign off as the team.",
     "tags": [
       "email",
       "onboarding",
@@ -1319,7 +1319,7 @@
     "difficulty": "Medium",
     "category": "learning",
     "description": "Write a prompt for a realistic four-week plan to get from zero to solving easy problems in Python.",
-    "scenario": "You have 45 minutes a day on weekdays and nothing on weekends. You know spreadsheets, not programming. In four weeks you want to solve easy CodeArena problems unaided. Most plans you find assume four hours a day.",
+    "scenario": "You have 45 minutes a day on weekdays and nothing on weekends. You know spreadsheets, not programming. In four weeks you want to solve easy CodeTrail problems unaided. Most plans you find assume four hours a day.",
     "targetOutput": "A week-by-week plan that fits 45 minutes a day, with daily tasks, one checkpoint per week with a pass criterion, and a rule for what to do when a day is missed.",
     "evaluationCriteria": [
       {

@@ -6,7 +6,7 @@
     "dynamic programming",
     "strings"
   ],
-  "description": "To catch impersonators, CodeArena measures how far apart two gamer tags are: the minimum number of single-character insertions, deletions or replacements needed to turn `a` into `b`.\n\nReturn that number.",
+  "description": "To catch impersonators, CodeTrail measures how far apart two gamer tags are: the minimum number of single-character insertions, deletions or replacements needed to turn `a` into `b`.\n\nReturn that number.",
   "function": {
     "name": "tagDistance",
     "pythonName": "tag_distance",

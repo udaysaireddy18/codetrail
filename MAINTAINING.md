@@ -1,4 +1,4 @@
-# Maintaining CodeArena
+# Maintaining CodeTrail
 
 A guide for maintainers: how the project fits together, how changes reach codearena.co, what to check before merging, and what to do when something breaks. Contributors should start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -8,7 +8,7 @@ A guide for maintainers: how the project fits together, how changes reach codear
 |---|---|---|
 | Backend | `backend/` | Node, Express, Socket.io, SQLite. `server.js` holds battles, matchmaking and sockets; `routes/` the REST API; `db.js` schema, migrations and queries. |
 | Code runner | `backend/arena/` | Builds a program from a player's code plus a small driver, runs it on Judge0, compares results. One driver per language in `runner/harness.js`. |
-| Problems | `backend/arena/problems/` | One JSON file per problem, with JavaScript and Python reference solutions in `arena/solutions/`. |
+| Problems | `backend/arena/problems/` | One JSON file per problem, with JavaScript, Python and Java reference solutions in `arena/solutions/`. |
 | Frontend | `frontend/` | Next.js, React, Tailwind, Monaco. |
 | Shared | `shared/` | Code both sides use, such as fair-use limits (`codearenaProductMode.js`). |
 
@@ -107,7 +107,7 @@ Act on reports promptly. Remove content that breaks the [Terms](https://codearen
 
 ## Good next things
 
-- Languages: [Java #1](https://github.com/codearena-oss/codearena/issues/1), [C++ #2](https://github.com/codearena-oss/codearena/issues/2), [Go #3](https://github.com/codearena-oss/codearena/issues/3).
+- Languages: [C++ #2](https://github.com/codearena-oss/codearena/issues/2), [Go #3](https://github.com/codearena-oss/codearena/issues/3).
 - More problems (the best first contribution for newcomers).
 - The win/loss backfill above.
 - A private problem set for ranked play.

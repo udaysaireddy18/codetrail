@@ -66,7 +66,7 @@ export default function VerifyEmail() {
     verify();
   }, [router.isReady, token, isEmailChange, verifyEmailChange, verifyEmail, isAuthenticated, setEmailVerified]);
 
-  // The success screen promises "Redirecting you to CodeArena..." for a verified
+  // The success screen promises "Redirecting you to CodeTrail..." for a verified
   // account while logged in: actually perform that redirect (a button remains as fallback).
   useEffect(() => {
     if (status === 'success' && verificationType === 'account' && isAuthenticated) {
@@ -80,7 +80,7 @@ export default function VerifyEmail() {
     return (
       <>
         <Head>
-          <title>Verifying Email - CodeArena</title>
+          <title>Verifying Email - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center px-6">
           <FloatingOrbs showCenterOrb />
@@ -118,7 +118,7 @@ export default function VerifyEmail() {
     return (
       <>
         <Head>
-          <title>Email Verified - CodeArena</title>
+          <title>Email Verified - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex flex-col">
           <FloatingOrbs showCenterOrb />
@@ -151,7 +151,7 @@ export default function VerifyEmail() {
               <p className="text-surface-400 mb-8 max-w-md mx-auto">
                 {verificationType === 'account'
                   ? isAuthenticated
-                    ? 'Your account has been verified! Redirecting you to CodeArena...'
+                    ? 'Your account has been verified! Redirecting you to CodeTrail...'
                     : 'Your account has been verified! You can now log in and get started.'
                   : 'Your email address has been successfully updated. You can now use your new email to log in.'}
               </p>
@@ -159,7 +159,7 @@ export default function VerifyEmail() {
                 {isAuthenticated && verificationType === 'account' ? (
                   <Link href="/">
                     <Button variant="primary" size="lg">
-                      Go to CodeArena
+                      Go to CodeTrail
                     </Button>
                   </Link>
                 ) : isAuthenticated ? (
@@ -194,7 +194,7 @@ export default function VerifyEmail() {
   return (
     <>
       <Head>
-        <title>Verification Failed - CodeArena</title>
+        <title>Verification Failed - CodeTrail</title>
       </Head>
       <div className="min-h-screen bg-surface-950 text-white flex flex-col">
         <FloatingOrbs showCenterOrb />

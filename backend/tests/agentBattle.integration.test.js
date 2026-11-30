@@ -1,7 +1,7 @@
 /**
  * Agent Battle Integration Tests
  *
- * These tests cover the full agent battle flow in CodeArena, including:
+ * These tests cover the full agent battle flow in CodeTrail, including:
  * - Matchmaking and queue management
  * - Battle execution with AI agents (via Anthropic SDK)
  * - Code generation and validation

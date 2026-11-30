@@ -1,5 +1,5 @@
 /**
- * Logo - CodeArena brand mark (mint "C with inner negative space") + wordmark.
+ * Logo - CodeTrail brand mark (mint "C with inner negative space") + wordmark.
  * The mark matches the favicon / app icon, see design/logo-concepts/.
  */
 const MARK_PATH =
@@ -34,7 +34,7 @@ const Logo = ({ size = 'md', className = '', showText = true }) => {
         />
       </svg>
       {showText && (
-        <span className={`${s.text} font-bold text-white`}>CodeArena</span>
+        <span className={`${s.text} font-bold text-white`}>CodeTrail</span>
       )}
     </span>
   );

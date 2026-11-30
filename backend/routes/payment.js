@@ -111,7 +111,7 @@ function isStripeConfigured() {
 function rejectRetiredConsumerSubscription(req, res, next) {
   if (CODEARENA_PRODUCT_MODE.consumer.paidSubscriptionsEnabled) return next();
   return res.status(410).json({
-    error: 'CodeArena core access is now free; recurring consumer subscriptions are no longer offered.',
+    error: 'CodeTrail core access is now free; recurring consumer subscriptions are no longer offered.',
     success: false,
     code: 'consumer_subscriptions_retired'
   });
@@ -1286,7 +1286,7 @@ async function handleCheckoutComplete(session) {
   const purchaseUser = await creditPurchaseUser(session);
   if (!purchaseUser) return;
 
-  // Legacy company payments are intentionally outside CodeArena's Stripe
+  // Legacy company payments are intentionally outside CodeTrail's Stripe
   // boundary. A shared or misconfigured webhook secret must never mutate
   // company billing records from this service.
   if (session.metadata?.type === 'company_challenge') {

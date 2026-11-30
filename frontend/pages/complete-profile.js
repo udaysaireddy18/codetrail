@@ -83,7 +83,7 @@ export default function CompleteProfile() {
       return;
     }
 
-    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'system'];
+    const reserved = ['admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'codearena', 'codetrail', 'system'];
     if (reserved.includes(username.toLowerCase())) {
       setUsernameError('This username is reserved');
       setUsernameSuccess(false);
@@ -174,7 +174,7 @@ export default function CompleteProfile() {
   return (
     <>
       <Head>
-        <title>Choose Your Username | CodeArena</title>
+        <title>Choose Your Username | CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 flex items-center justify-center p-4">

@@ -298,12 +298,12 @@ function ProfilePage() {
     <>
       <Head>
         {/* Primary Meta Tags */}
-        <title>{profile?.username ? `${profile.username} (${rank.name}) - CodeArena Profile` : 'Profile - CodeArena'}</title>
+        <title>{profile?.username ? `${profile.username} (${rank.name}) - CodeTrail Profile` : 'Profile - CodeTrail'}</title>
         <meta
           name="description"
           content={profile?.username
-            ? `${profile.username} is a ${rank.name} ranked coder on CodeArena with ${stats?.wins || 0} wins and ${stats?.rating || 1000} rating.${profile.bio ? ` ${profile.bio.slice(0, 100)}${profile.bio.length > 100 ? '...' : ''}` : ''}`
-            : 'View coder profile on CodeArena - the competitive coding battle platform.'
+            ? `${profile.username} is a ${rank.name} ranked coder on CodeTrail with ${stats?.wins || 0} wins and ${stats?.rating || 1000} rating.${profile.bio ? ` ${profile.bio.slice(0, 100)}${profile.bio.length > 100 ? '...' : ''}` : ''}`
+            : 'View coder profile on CodeTrail - the competitive coding battle platform.'
           }
         />
         <link rel="canonical" href={`${config.frontend_url}/profile/${profile?.username || username}`} />
@@ -311,36 +311,36 @@ function ProfilePage() {
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={`${config.frontend_url}/profile/${profile?.username || username}`} />
-        <meta property="og:title" content={profile?.username ? `${profile.username} - ${rank.name} on CodeArena` : 'CodeArena Profile'} />
+        <meta property="og:title" content={profile?.username ? `${profile.username} - ${rank.name} on CodeTrail` : 'CodeTrail Profile'} />
         <meta
           property="og:description"
           content={profile?.username
-            ? `${rank.name} ranked coder with ${stats?.wins || 0} wins, ${stats?.losses || 0} losses, and ${stats?.rating || 1000} rating. Challenge them on CodeArena!`
-            : 'View coder profile on CodeArena.'
+            ? `${rank.name} ranked coder with ${stats?.wins || 0} wins, ${stats?.losses || 0} losses, and ${stats?.rating || 1000} rating. Challenge them on CodeTrail!`
+            : 'View coder profile on CodeTrail.'
           }
         />
         <meta property="og:image" content={`${config.frontend_url}/api/og/profile/${encodeURIComponent(profile?.username || username)}`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="CodeArena" />
+        <meta property="og:site_name" content="CodeTrail" />
         <meta property="profile:username" content={profile?.username || ''} />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content={`${config.frontend_url}/profile/${profile?.username || username}`} />
-        <meta name="twitter:title" content={profile?.username ? `${profile.username} - ${rank.name} on CodeArena` : 'CodeArena Profile'} />
+        <meta name="twitter:title" content={profile?.username ? `${profile.username} - ${rank.name} on CodeTrail` : 'CodeTrail Profile'} />
         <meta
           name="twitter:description"
           content={profile?.username
             ? `${rank.name} ranked coder with ${stats?.wins || 0} wins and ${stats?.rating || 1000} rating.`
-            : 'View coder profile on CodeArena.'
+            : 'View coder profile on CodeTrail.'
           }
         />
         <meta name="twitter:image" content={`${config.frontend_url}/api/og/profile/${encodeURIComponent(profile?.username || username)}`} />
 
         {/* Additional SEO */}
         <meta name="robots" content="index, follow" />
-        <meta name="author" content={profile?.username || 'CodeArena'} />
+        <meta name="author" content={profile?.username || 'CodeTrail'} />
 
         {/* JSON-LD Structured Data */}
         {profile && (
@@ -354,7 +354,7 @@ function ProfilePage() {
                   '@type': 'Person',
                   'name': profile.username,
                   'url': `${config.frontend_url}/profile/${profile.username}`,
-                  'description': profile.bio || `${rank.name} ranked competitive coder on CodeArena`,
+                  'description': profile.bio || `${rank.name} ranked competitive coder on CodeTrail`,
                   'sameAs': [
                     profile.github_url,
                     profile.linkedin_url,
@@ -376,7 +376,7 @@ function ProfilePage() {
                 'dateCreated': profile.created_at,
                 'provider': {
                   '@type': 'Organization',
-                  'name': 'CodeArena',
+                  'name': 'CodeTrail',
                   'url': config.frontend_url
                 }
               })

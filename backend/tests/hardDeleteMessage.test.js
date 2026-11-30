@@ -6,8 +6,9 @@
 // dev data.sqlite. Do not move this into beforeAll.
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
-const TEST_DB_PATH = path.join('/tmp', `hard-delete-test-${process.pid}-${Date.now()}.sqlite`);
+const TEST_DB_PATH = path.join(os.tmpdir(), `hard-delete-test-${process.pid}-${Date.now()}.sqlite`);
 process.env.DB_PATH = TEST_DB_PATH;
 
 const db = require('../db');

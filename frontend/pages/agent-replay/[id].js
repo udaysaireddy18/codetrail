@@ -573,7 +573,7 @@ function AgentReplay() {
     return (
       <>
         <Head>
-          <title>Loading Replay - CodeArena</title>
+          <title>Loading Replay - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
           <FloatingOrbs />
@@ -590,7 +590,7 @@ function AgentReplay() {
     return (
       <>
         <Head>
-          <title>Error - CodeArena</title>
+          <title>Error - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center">
           <FloatingOrbs />
@@ -614,7 +614,7 @@ function AgentReplay() {
   return (
     <>
       <Head>
-        <title>Battle Replay - CodeArena</title>
+        <title>Battle Replay - CodeTrail</title>
       </Head>
 
       <style jsx global>{`

@@ -304,7 +304,7 @@ router.post('/preview', authMiddleware, async (req, res, next) => {
       const globalLimitReached = quota.reason === 'global_limit';
       return res.status(429).json({
         error: globalLimitReached
-          ? 'CodeArena has reached today\'s prompt capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s prompt capacity. Please try again tomorrow.'
           : `Daily fair-use limit reached (${quota.userLimit} prompt evaluations). Try again tomorrow.`,
         limitReached: true,
         globalLimitReached
@@ -391,7 +391,7 @@ router.post('/complete', authMiddleware, async (req, res, next) => {
       const globalLimitReached = quota.reason === 'global_limit';
       return res.status(429).json({
         error: globalLimitReached
-          ? 'CodeArena has reached today\'s prompt capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s prompt capacity. Please try again tomorrow.'
           : `Daily fair-use limit reached (${quota.userLimit} prompt evaluations). Try again tomorrow.`,
         limitReached: true,
         globalLimitReached

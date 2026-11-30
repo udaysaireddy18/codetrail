@@ -38,7 +38,7 @@ function ProblemPage({ problem }) {
   return (
     <div className="min-h-screen bg-surface-950 text-white">
       <Head>
-        <title>{`${problem.title} - CodeArena`}</title>
+        <title>{`${problem.title} - CodeTrail`}</title>
         <meta name="description" content={`${problem.title} (${problem.difficulty}). ${summary.slice(0, 150)}`} />
         <link rel="canonical" href={`https://codearena.co/problems/${problem.id}`} />
       </Head>

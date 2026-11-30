@@ -1,6 +1,6 @@
 # Contributors
 
-CodeArena was built by a small team between August 2025 and September 2026.
+CodeTrail was built by a small team between August 2025 and September 2026.
 
 The original repository cannot be made public because it was shared with a
 private product, so this public history was rebuilt. Each person below has their

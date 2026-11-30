@@ -9508,7 +9508,7 @@ async function getCampaignClaimForUser(userId) {
  * Minutes of AI trial time used since the campaign claim. Always 0 now.
  */
 async function getCampaignTrialMinutesUsed(userId) {
-  // AI voice interviews were removed from CodeArena; nothing accrues against the cap.
+  // AI voice interviews were removed from CodeTrail; nothing accrues against the cap.
   return 0;
 }
 
@@ -13110,7 +13110,7 @@ async function applyCheatDiscipline(userId, violationType, details, battleId = n
   if (offenseNumber === 1) {
     // First offense: Warning only
     action = 'warning';
-    message = 'This is a warning. We detected patterns suggesting external code assistance. CodeArena is about growing your skills through real competition. Continued violations may result in suspension.';
+    message = 'This is a warning. We detected patterns suggesting external code assistance. CodeTrail is about growing your skills through real competition. Continued violations may result in suspension.';
   } else if (offenseNumber === 2) {
     // Second offense: 24-hour suspension
     action = 'suspension_24h';

@@ -1,5 +1,5 @@
 /**
- * Centralized JWT configuration for CodeArena MVP Backend
+ * Centralized JWT configuration for CodeTrail MVP Backend
  *
  * All JWT_SECRET validation and access should go through this module
  * to ensure consistent security checks across the application.

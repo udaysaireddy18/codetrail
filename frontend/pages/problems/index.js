@@ -66,7 +66,7 @@ function ProblemsPage({ problems, totalCount }) {
   return (
     <div className="codearena-practice-surface min-h-screen bg-surface-950 text-white">
       <Head>
-        <title>Problem Library - CodeArena</title>
+        <title>Problem Library - CodeTrail</title>
         <meta name="description" content={description} />
         <link rel="canonical" href="https://codearena.co/problems" />
       </Head>
@@ -163,7 +163,7 @@ function ProblemsPage({ problems, totalCount }) {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-surface-800 bg-surface-900/70 px-4 py-4 text-sm">
-          <p className="text-surface-300">Want to add a problem? The library is open source and every problem comes with tests in two languages.</p>
+          <p className="text-surface-300">Want to add a problem? The library is open source and every problem comes with tests in three languages.</p>
           <Link href="/matchmaking" className="inline-flex items-center gap-2 font-semibold text-primary-300 hover:text-primary-200">
             <Swords className="h-4 w-4" /> Or just battle
           </Link>

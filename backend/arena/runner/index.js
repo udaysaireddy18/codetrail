@@ -60,6 +60,8 @@ function publicProblem(problem) {
     starterCode: {
       javascript: starterCode(problem, 'javascript'),
       python: starterCode(problem, 'python'),
+      typescript: starterCode(problem, 'typescript'),
+      java: starterCode(problem, 'java'),
     },
     totalTests: problem.examples.length + problem.tests.length,
   }

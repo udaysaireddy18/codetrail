@@ -488,7 +488,7 @@ export default function BugReportModal({ isOpen, onClose }) {
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-white">Report a Bug</h2>
-                  <p className="text-sm text-surface-400">Help us improve CodeArena</p>
+                  <p className="text-sm text-surface-400">Help us improve CodeTrail</p>
                 </div>
               </div>
               <button
@@ -512,7 +512,7 @@ export default function BugReportModal({ isOpen, onClose }) {
                     <CheckCircle className="h-8 w-8 text-green-400" />
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-2">Bug Report Submitted!</h3>
-                  <p className="text-surface-400">Thank you for helping make CodeArena better.</p>
+                  <p className="text-surface-400">Thank you for helping make CodeTrail better.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit}>

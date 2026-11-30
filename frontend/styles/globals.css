@@ -555,7 +555,7 @@
   }
 }
 
-/* Shared practice layout, using CodeArena's own product colors. */
+/* Shared practice layout, using CodeTrail's own product colors. */
 .codearena-practice-surface {
   --ca-product-canvas: #18181b;
   --ca-product-deep: #09090b;

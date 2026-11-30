@@ -256,7 +256,7 @@ function createBotPlayer(playerRating, language, selectedDifficulty = null) {
   };
 }
 
-const SOLUTION_EXT = { javascript: 'js', typescript: 'js', python: 'py' };
+const SOLUTION_EXT = { javascript: 'js', typescript: 'js', python: 'py', java: 'java' };
 
 function solutionDirs() {
   const dirs = [path.join(__dirname, '..', 'arena', 'solutions')];

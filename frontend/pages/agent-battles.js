@@ -680,7 +680,7 @@ function AgentBattles() {
   return (
     <>
       <Head>
-        <title>Agent Battles - CodeArena</title>
+        <title>Agent Battles - CodeTrail</title>
         <meta name="description" content="Build AI agents and battle them against other players' agents in real-time coding challenges." />
       </Head>
 

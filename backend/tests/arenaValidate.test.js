@@ -3,6 +3,18 @@ const { localExecutor, judge0Executor, executorFromEnv, describeRunner } = requi
 const problemsLoader = require('../problemsLoader');
 
 const PY_OK = 'def longest_win_streak(results):\n    return max([len(x) for x in results.split("L")] + [0])\n';
+const JAVA_OK = `class Solution {
+  static int longestWinStreak(String results) {
+    int best = 0;
+    int run = 0;
+    for (int i = 0; i < results.length(); i++) {
+      run = results.charAt(i) == 'W' ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return best;
+  }
+}`;
+const JAVA_COMPILE_ERROR = 'class Solution { static int longestWinStreak(String results) { return nope; } }';
 const JS_WRONG = 'function longestWinStreak() { return 1 }';
 
 describe('validateSolution adapter over the arena runner', () => {
@@ -15,6 +27,19 @@ describe('validateSolution adapter over the arena runner', () => {
     expect(validate.allTestsPassed(rows)).toBe(true);
     expect(rows[0]).toMatchObject({ input: '"WWLWWWL"', expected: '3', actual: '3', passed: true });
     expect(validate.executionWasUnavailable(rows)).toBe(false);
+  });
+
+  test('a correct Java solution passes every row', async () => {
+    const rows = await validate.validateSolution(JAVA_OK, [], 'java', 'win-streak');
+    expect(validate.allTestsPassed(rows)).toBe(true);
+    expect(validate.executionWasUnavailable(rows)).toBe(false);
+  });
+
+  test('a Java compile error fails without being treated as an outage', async () => {
+    const rows = await validate.validateSolution(JAVA_COMPILE_ERROR, [], 'java', 'win-streak');
+    expect(validate.allTestsPassed(rows)).toBe(false);
+    expect(validate.executionWasUnavailable(rows)).toBe(false);
+    expect(rows[0].isCompileError).toBe(true);
   });
 
   test('a wrong solution fails with actual values, not an outage', async () => {

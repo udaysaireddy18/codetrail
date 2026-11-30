@@ -1,14 +1,15 @@
-# CodeArena
+# CodeTrail
 
 Practice coding and prompting with friends, battle other developers live, climb the rankings and build community games.
 
-CodeArena is an open-source project (AGPL-3.0). It runs the public site at [codearena.co](https://codearena.co) and you can host your own copy. Source: [github.com/codearena-oss/codearena](https://github.com/codearena-oss/codearena).
+CodeTrail is an open-source project (AGPL-3.0). It runs the public site at [codearena.co](https://codearena.co) and you can host your own copy. Source: [github.com/codearena-oss/codearena](https://github.com/codearena-oss/codearena).
 
 ## What is in the box
 
 - **Battles.** Two players, one problem, a shared timer. First to pass every test wins. Ratings move with each match.
 - **Matchmaking and bots.** Queue for an opponent at your rating, or fight a bot that submits a real solution.
 - **Practice warm-ups.** Quick problems while you wait in the queue, before a battle, or after one to retry without a clock.
+- **Code academy.** A beginner to expert path in Java, JavaScript, Python and TypeScript. Java starts from "what is Java" and assumes no coding experience. Every stage has a real world example, a level check that unlocks the next stage, and a linked practice problem at `/academy`.
 - **Agent battles.** Build an AI agent loadout (model, prompt, tools) and race other players' agents on the same problem, with live spectating, replays, training runs, challenges, tournaments and an agent leaderboard. Off by default because every battle calls a model API: set `CODEARENA_AGENT_BATTLES=1` and `ANTHROPIC_API_KEY` to turn them on.
 - **Prompt battles and prompt practice.** Write the prompt, a model answers, the reply is scored. Players pick the model: Claude (Haiku, Sonnet, Opus), GPT, Gemini or DeepSeek, whichever have keys configured. Without a model key the mode says so and stays off.
 - **Friends, challenges, messages, tournaments, rankings, badges.** The social layer that makes it a place rather than a tool.
@@ -57,7 +58,7 @@ Everything is read from environment variables; `backend/.env.example` and `front
 | `CODEARENA_AGENT_BATTLES=1` | Turns agent battles on (also needs `ANTHROPIC_API_KEY`). |
 | `RESEND_API_KEY` | Email: verification, password reset, notifications. |
 | `GOOGLE_CLIENT_ID`, `GITHUB_CLIENT_ID`/`_SECRET` | Social sign-in. |
-| `STRIPE_*` | Legacy billing records only. New CodeArena purchases are retired; leave unset for new deployments. |
+| `STRIPE_*` | Legacy billing records only. New CodeTrail purchases are retired; leave unset for new deployments. |
 | `CODEARENA_PRIVATE_PROBLEMS_DIR` | Extra problems a hosted instance keeps out of git (see below). |
 | `CODEARENA_DAILY_*`, `CODEARENA_GLOBAL_DAILY_*` | Fair-use limits per user and per server, in UTC days. |
 
@@ -65,7 +66,7 @@ Self-hosted copies send no telemetry. Sentry and Mixpanel only activate when you
 
 ## Problems
 
-The problem set lives in `backend/arena/problems`, one JSON file per problem, with a JavaScript and a Python reference solution in `backend/arena/solutions`. A problem is accepted only when both references pass every test:
+The problem set lives in `backend/arena/problems`, one JSON file per problem, with JavaScript, Python and Java reference solutions in `backend/arena/solutions`. A problem is accepted only when all three references pass every test:
 
 ```bash
 cd backend
@@ -76,7 +77,7 @@ Adding a problem is the best first contribution. [backend/arena/docs/problems.md
 
 Everything in this repository is public, including tests, so a determined player could hard-code answers. If you run ranked battles, keep an extra private set in a directory laid out like `backend/arena/` and set `CODEARENA_PRIVATE_PROBLEMS_DIR` to it. The bots will find solutions there too.
 
-Supported languages: JavaScript, Python and TypeScript. Adding a language means adding a driver in `backend/arena/runner/harness.js`; Java, C++ and Go are open for contributors ([#1](https://github.com/codearena-oss/codearena/issues/1), [#2](https://github.com/codearena-oss/codearena/issues/2), [#3](https://github.com/codearena-oss/codearena/issues/3)).
+Supported languages: JavaScript, Python, TypeScript and Java. Adding another language means adding a driver in `backend/arena/runner/harness.js` and a reference solution for every problem. C++ and Go are open for contributors ([#2](https://github.com/codearena-oss/codearena/issues/2), [#3](https://github.com/codearena-oss/codearena/issues/3)).
 
 ## How it is built
 
@@ -91,8 +92,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers: [MAINTAINING.md](MAINTAININ
 
 ## License
 
-[GNU Affero General Public License v3.0](LICENSE). You can run, study, change and share CodeArena, including commercially; if you run a modified version as a service, you must offer its source to your users under the same license.
+[GNU Affero General Public License v3.0](LICENSE). You can run, study, change and share CodeTrail, including commercially; if you run a modified version as a service, you must offer its source to your users under the same license.
 
 ## Credits
 
-CodeArena was built by Sennai Kaffl with Tanish Thumbraguddi, Vincent Lo, Bradley Tsou, Teoman Yavuzkurt, Evan Xie, Soham Goswami and Ethan Massey, plus everyone who played, tested and reported bugs along the way. [CONTRIBUTORS.md](CONTRIBUTORS.md) has each person's commits, lines and areas; the commit history credits each author's files. Parts of the code were written with AI coding assistants. Thanks to the [Judge0](https://judge0.com) project for the sandbox that makes the battles possible.
+CodeTrail was built by Sennai Kaffl with Tanish Thumbraguddi, Vincent Lo, Bradley Tsou, Teoman Yavuzkurt, Evan Xie, Soham Goswami and Ethan Massey, plus everyone who played, tested and reported bugs along the way. [CONTRIBUTORS.md](CONTRIBUTORS.md) has each person's commits, lines and areas; the commit history credits each author's files. Parts of the code were written with AI coding assistants. Thanks to the [Judge0](https://judge0.com) project for the sandbox that makes the battles possible.

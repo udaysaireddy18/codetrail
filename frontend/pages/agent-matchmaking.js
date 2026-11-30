@@ -307,7 +307,7 @@ function AgentMatchmaking() {
   return (
     <>
       <Head>
-        <title>Agent Matchmaking - CodeArena</title>
+        <title>Agent Matchmaking - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

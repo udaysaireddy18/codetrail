@@ -1399,8 +1399,8 @@ export default function Dashboard() {
   return (
     <>
       <Head>
-        <title>Dashboard - CodeArena</title>
-        <meta name="description" content="Your CodeArena dashboard - track your progress, stats, and battles" />
+        <title>Dashboard - CodeTrail</title>
+        <meta name="description" content="Your CodeTrail dashboard - track your progress, stats, and battles" />
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

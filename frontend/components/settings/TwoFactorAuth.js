@@ -335,7 +335,7 @@ export default function TwoFactorAuth({ token, is2FAEnabled = false, twoFAEnable
   };
 
   const downloadBackupCodes = (codes) => {
-    const content = `CodeArena 2FA Backup Codes
+    const content = `CodeTrail 2FA Backup Codes
 Generated: ${new Date().toLocaleString()}
 
 IMPORTANT: Store these codes securely. Each code can only be used once.

@@ -231,7 +231,7 @@ function AgentTraining() {
   return (
     <>
       <Head>
-        <title>Agent Training Mode - CodeArena</title>
+        <title>Agent Training Mode - CodeTrail</title>
         <meta name="description" content="Train your AI agents without affecting ELO ratings" />
       </Head>
 

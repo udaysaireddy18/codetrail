@@ -195,7 +195,7 @@ router.post('/', avatarUploadLimiter, upload.single('avatar'), async (req, res) 
     // Update database
     await db.run('UPDATE users SET avatar_url = ? WHERE id = ?', [avatarUrl, userId]);
 
-    // Only remove an owned CodeArena asset after its replacement is saved.
+    // Only remove an owned CodeTrail asset after its replacement is saved.
     if (cloudinary && user?.avatar_url) {
       await deleteFromCloudinary(user.avatar_url, userId);
     }

@@ -21,8 +21,8 @@ function createApp(env = {}) {
   return app
 }
 
-describe('CodeArena CORS origins', () => {
-  test('allows CodeArena defaults but not other hosts or localhost in production', () => {
+describe('CodeTrail CORS origins', () => {
+  test('allows CodeTrail defaults but not other hosts or localhost in production', () => {
     const allowed = buildAllowedOrigins({ NODE_ENV: 'production' })
 
     expect(isOriginAllowed('https://codearena.co', allowed)).toBe(true)
@@ -88,7 +88,7 @@ describe('CodeArena CORS origins', () => {
       .expect(403, { error: 'Origin is not allowed' })
   })
 
-  test('allows CodeArena PATCH preflight requests', async () => {
+  test('allows CodeTrail PATCH preflight requests', async () => {
     const response = await request(createApp({ NODE_ENV: 'production' }))
       .options('/resource')
       .set('Origin', 'https://codearena.co')

@@ -4,7 +4,7 @@ export default function Document() {
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'CodeArena',
+    name: 'CodeTrail',
     url: 'https://codearena.co',
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web',
@@ -31,13 +31,13 @@ export default function Document() {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="CodeArena" />
-        <meta property="og:title" content="CodeArena - Practice, Battle, and Build Together" />
+        <meta property="og:site_name" content="CodeTrail" />
+        <meta property="og:title" content="CodeTrail - Practice, Battle, and Build Together" />
         <meta property="og:description" content="Coding and prompt practice with live human battles, friends, rankings, tournaments, and community-created games." />
         <meta property="og:url" content="https://codearena.co" />
         <meta property="og:image" content="https://codearena.co/og-image-v3.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CodeArena - Practice, Battle, and Build Together" />
+        <meta name="twitter:title" content="CodeTrail - Practice, Battle, and Build Together" />
         <meta name="twitter:description" content="Practice coding and prompting, then compete live with friends and developers worldwide." />
         <meta name="twitter:image" content="https://codearena.co/og-image-v3.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />

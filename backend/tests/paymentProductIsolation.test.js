@@ -207,7 +207,7 @@ test('free billing settings return a healthy status without reading shared legac
   expect(mockStripe.subscriptions.retrieve).not.toHaveBeenCalled()
 })
 
-test('exported legacy billing sync is inert for free CodeArena', async () => {
+test('exported legacy billing sync is inert for free CodeTrail', async () => {
   expect(await router.syncProStatusFromStripe(7)).toBe(false)
   expect(db.getUserSubscription).not.toHaveBeenCalled()
   expect(db.get).not.toHaveBeenCalled()

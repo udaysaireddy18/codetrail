@@ -853,7 +853,7 @@ function AgentBattle() {
   return (
     <>
       <Head>
-        <title>Agent Battle - CodeArena</title>
+        <title>Agent Battle - CodeTrail</title>
       </Head>
 
       <style jsx global>{`

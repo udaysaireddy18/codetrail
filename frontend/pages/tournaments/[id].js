@@ -417,8 +417,8 @@ function TournamentDetailPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Join my CodeArena Tournament: ${tournament?.name}`,
-          text: 'I\'m hosting a coding battle! Join me at CodeArena.',
+          title: `Join my CodeTrail Tournament: ${tournament?.name}`,
+          text: 'I\'m hosting a coding battle! Join me at CodeTrail.',
           url: inviteUrl
         });
       } catch (err) {
@@ -463,7 +463,7 @@ function TournamentDetailPage() {
   return (
     <>
       <Head>
-        <title>{tournament.name} - CodeArena Tournament</title>
+        <title>{tournament.name} - CodeTrail Tournament</title>
       </Head>
 
       <div className="min-h-screen bg-background">

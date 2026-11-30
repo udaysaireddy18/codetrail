@@ -208,7 +208,7 @@ export default function ReportUserModal({ isOpen, onClose, userId, username }) {
                     <AlertTriangle className="h-8 w-8 text-green-400" />
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-2">Report Submitted</h3>
-                  <p className="text-surface-400">Thank you for helping keep CodeArena safe.</p>
+                  <p className="text-surface-400">Thank you for helping keep CodeTrail safe.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit}>

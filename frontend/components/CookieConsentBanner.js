@@ -152,7 +152,7 @@ export default function CookieConsentBanner() {
                     <div className="flex-1">
                       <h3 className="font-medium text-white">Analytics Cookies</h3>
                       <p className="text-sm text-surface-400 mt-1">
-                        Help us understand how you use CodeArena so we can improve the experience.
+                        Help us understand how you use CodeTrail so we can improve the experience.
                         Includes page views, feature usage, and performance metrics.
                       </p>
                     </div>

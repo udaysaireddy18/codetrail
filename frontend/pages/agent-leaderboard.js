@@ -189,7 +189,7 @@ function AgentLeaderboard() {
   return (
     <>
       <Head>
-        <title>Agent Leaderboard - CodeArena</title>
+        <title>Agent Leaderboard - CodeTrail</title>
         <meta name="description" content="Top performing AI agents in competitive coding battles" />
       </Head>
 

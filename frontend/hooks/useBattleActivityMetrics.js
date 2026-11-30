@@ -14,7 +14,7 @@ const emptyMetrics = () => ({
 })
 
 // Battle integrity needs only coarse activity totals at submission time. Keep
-// them in the browser; CodeArena does not upload periodic behavioral sessions
+// them in the browser; CodeTrail does not upload periodic behavioral sessions
 // or code snapshots.
 export function useBattleActivityMetrics() {
   const [isTracking, setIsTracking] = useState(false)

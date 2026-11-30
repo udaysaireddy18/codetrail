@@ -1,4 +1,4 @@
-# robots.txt for CodeArena
+# robots.txt for CodeTrail
 
 # ===========================================
 # AI Crawler Directives (LLM Discovery)

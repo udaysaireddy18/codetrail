@@ -277,7 +277,7 @@ function AgentHistory() {
   return (
     <>
       <Head>
-        <title>Agent Battle History - CodeArena</title>
+        <title>Agent Battle History - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

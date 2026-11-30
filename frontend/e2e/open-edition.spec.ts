@@ -61,8 +61,9 @@ async function allProblems(): Promise<Problem[]> {
   return data.problems
 }
 
-function referenceSolution(id: string, language: 'python' | 'javascript') {
-  return readFileSync(path.join(SOLUTIONS, `${id}.${language === 'python' ? 'py' : 'js'}`), 'utf8')
+function referenceSolution(id: string, language: 'python' | 'javascript' | 'java') {
+  const ext = language === 'python' ? 'py' : language === 'java' ? 'java' : 'js'
+  return readFileSync(path.join(SOLUTIONS, `${id}.${ext}`), 'utf8')
 }
 
 // Monaco 0.55 uses the EditContext API in Chromium (no hidden textarea and
@@ -174,6 +175,62 @@ test('1. practice warm-up: starter, run, reference solution, custom input, chips
 
   expect(errors, errors.join('\n')).toEqual([])
   test.info().annotations.push({ type: 'xp', description: xpText })
+  await context.close()
+})
+
+test('1a. practice warm-up: Java compiles and passes every test', async ({ browser }) => {
+  const context = await signedInContext(browser, userA)
+  const page = await context.newPage()
+  const errors: string[] = []
+  watchConsole(page, 'java-practice', errors)
+
+  await page.goto('/practice?problem=win-streak')
+  await dismissWelcome(page)
+  await page.locator('.monaco-editor').first().waitFor({ timeout: 45000 })
+  await page.selectOption('select[aria-label="Language"]', 'java')
+  await expect.poll(() => editorText(page), { timeout: 15000 }).toContain('class Solution')
+  await shot(page, '01a-java-practice-loaded')
+
+  await setEditorCode(page, referenceSolution('win-streak', 'java'))
+  await page.getByRole('button', { name: /run tests/i }).click()
+  await expect(page.getByText('Every test passed, hidden ones included.')).toBeVisible({ timeout: 60000 })
+  await shot(page, '01b-java-practice-passes')
+
+  expect(errors, errors.join('\n')).toEqual([])
+  await context.close()
+})
+
+test('1b. academy: Java starts at the basics and unlocks the next level after a check', async ({ browser }) => {
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  const errors: string[] = []
+  watchConsole(page, 'academy', errors)
+
+  await page.goto('/academy')
+  await expect(page.getByRole('heading', { level: 1, name: /Learn Java from zero/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'What is Java?' })).toBeVisible()
+  await expect(page.locator('pre')).toContainText('HelloJava')
+  await expect(page.getByRole('link', { name: /Warm up on Win Streak/ })).toHaveAttribute('href', '/practice?problem=win-streak')
+  await expect(page.getByRole('button', { name: /Your first Java program/ })).toBeDisabled()
+  await shot(page, '01c-academy-java-basics')
+
+  await page.locator('label').filter({ hasText: 'The browser' }).click()
+  await page.locator('label').filter({ hasText: 'The compiler' }).click()
+  await page.getByRole('button', { name: /Check answers/ }).click()
+  await expect(page.getByRole('status')).toContainText('Read the lesson again')
+  await expect(page.getByRole('button', { name: /Your first Java program/ })).toBeDisabled()
+
+  await page.locator('label').filter({ hasText: 'javac' }).click()
+  await page.locator('label').filter({ hasText: 'The Java Virtual Machine' }).click()
+  await page.getByRole('button', { name: /Check answers/ }).click()
+  await expect(page.getByRole('status')).toContainText('You passed this level')
+
+  await page.getByRole('button', { name: /Go to level 2: Your first Java program/ }).click()
+  await expect(page.getByRole('heading', { level: 2, name: 'Your first Java program' })).toBeVisible()
+  await expect(page.locator('pre')).toContainText('LobbyWelcome')
+  await shot(page, '01d-academy-java-unlocked')
+
+  expect(errors, errors.join('\n')).toEqual([])
   await context.close()
 })
 

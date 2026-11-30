@@ -135,7 +135,7 @@ function JoinTournamentPage() {
   return (
     <>
       <Head>
-        <title>{tournament ? `Join ${tournament.name}` : 'Join Tournament'} - CodeArena</title>
+        <title>{tournament ? `Join ${tournament.name}` : 'Join Tournament'} - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-background flex items-center justify-center p-4">

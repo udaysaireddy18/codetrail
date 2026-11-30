@@ -22,7 +22,7 @@ Guidance for AI coding assistants working in this repository. Humans: see README
 
 - Hidden tests never leave the server. Anything a player can fetch goes through `problemsLoader.getVisibleProblem`.
 - A runner outage is `executionUnavailable`, never a failed submission. Decide wins only with `allTestsPassed`.
-- Problems must be original and pass both reference solutions. Never add problems or solutions copied from elsewhere.
+- Problems must be original and pass the JavaScript, Python and Java reference solutions. Never add problems or solutions copied from elsewhere.
 - Nothing from the hiring product this codebase once shared a repository with may come back; `backend/tests/codearenaProductBoundary.test.js` and `scripts/check-boundary.js` enforce it. Do not weaken either to make a change pass.
 - Migrations are append-only: new schema gets a new id at the end of the array in `db.js`.
 - Copy style: plain language, no em dashes.

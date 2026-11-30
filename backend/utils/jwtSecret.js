@@ -1,5 +1,5 @@
 /**
- * Shared JWT secret resolver for the CodeArena backend.
+ * Shared JWT secret resolver for the CodeTrail backend.
  *
  * The secret is resolved exactly ONCE at module load, so every jwt.sign /
  * jwt.verify site that imports this module within a single process uses the

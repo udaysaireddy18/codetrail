@@ -851,7 +851,7 @@ function MessagesPage() {
   return (
     <>
       <Head>
-        <title>Messages - CodeArena</title>
+        <title>Messages - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

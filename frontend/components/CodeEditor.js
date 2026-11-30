@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useRef, useEffect, useState, useMemo, memo, Component } from 'react';
 import { registerCompletions } from '../utils/editorCompletions';
-import { applyCodeArenaMonacoLanguage, getMonacoLanguage } from '../utils/monacoLanguages';
+import { applyCodeTrailMonacoLanguage, getMonacoLanguage } from '../utils/monacoLanguages';
 import { getLanguageEditorSettings } from '../utils/languages';
 
 let completionsRegistered = false;
@@ -145,7 +145,7 @@ const CodeEditorInner = memo(function CodeEditorInner({
 
   const applyMonacoLanguage = useCallback((editor, monaco, languageId) => {
     if (!editor || !monaco || !languageId) return;
-    applyCodeArenaMonacoLanguage(editor, monaco, languageId, languageApplyRequestRef);
+    applyCodeTrailMonacoLanguage(editor, monaco, languageId, languageApplyRequestRef);
   }, []);
 
   // Keep onSubmit ref up to date

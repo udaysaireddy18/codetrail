@@ -1,4 +1,4 @@
-# CodeArena Logo Asset Package
+# CodeTrail Logo Asset Package
 
 The finished logo asset package and instructions for installing it into the
 Next.js app. Everything in this folder is design/source material; nothing here
@@ -78,7 +78,7 @@ for the favicons or share image to pick up the new artwork.
    are fine as-is, just noted in case you want them aligned with the new palette.
 3. **In-app header/footer logo is TEXT, not an icon image.**
    `frontend/components/Logo.js` and `frontend/components/ui/Logo.js` render a
-   text wordmark ("CodeArena" with a `</>` symbol in mint), used by `Header.js`
+   text wordmark ("CodeTrail" with a `</>` symbol in mint), used by `Header.js`
    and `Footer.js`. Swapping the icon files here does **not** change the nav logo.
    If you want the new "C" mark in the header/footer, those Logo components must be
    updated separately (out of scope for this package).

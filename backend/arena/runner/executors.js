@@ -60,42 +60,74 @@ function judge0Executor({ url, authToken, rapidApiKey, rapidApiHost, timeoutMs =
   }
 }
 
-// Runs code directly on this machine with node/python3. NOT a sandbox.
+// Runs code directly on this machine with node/python3/java. NOT a sandbox.
 // Only for validating the trusted reference solutions and local development.
 function localExecutor({ allowUntrusted = false } = {}) {
   if (!allowUntrusted && process.env.NODE_ENV === 'production') {
     throw new Error('The local executor is not a sandbox and cannot run in production')
   }
-  const commands = { javascript: 'node', python: 'python3' }
+  // Binaries can be overridden for local development on machines where the
+  // default commands live behind a launcher (for example `py` on Windows).
+  const commands = {
+    javascript: process.env.NODE_BINARY || 'node',
+    python: process.env.PYTHON_BINARY || 'python3',
+    java: process.env.JAVA_BINARY || 'java',
+  }
+  const compiler = process.env.JAVAC_BINARY || 'javac'
   return function execute({ language, source, stdin, timeLimitSeconds = 3 }) {
     return new Promise(resolve => {
       const started = Date.now()
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codearena-run-'))
-      const file = path.join(dir, language === 'python' ? 'solution.py' : 'solution.js')
+      const file = path.join(dir, language === 'java' ? 'Main.java' : language === 'python' ? 'solution.py' : 'solution.js')
       fs.writeFileSync(file, source)
-      const child = spawn(commands[language], [file], { stdio: ['pipe', 'pipe', 'pipe'] })
-      let stdout = ''
-      let stderr = ''
-      let timedOut = false
-      const timer = setTimeout(() => { timedOut = true; child.kill('SIGKILL') }, timeLimitSeconds * 1000)
-      child.stdout.on('data', chunk => { stdout += chunk })
-      child.stderr.on('data', chunk => { stderr += chunk })
-      child.on('close', code => {
-        clearTimeout(timer)
+      let settled = false
+      const finish = result => {
+        if (settled) return
+        settled = true
         fs.rmSync(dir, { recursive: true, force: true })
-        const timeMs = Date.now() - started
-        if (timedOut) return resolve({ status: 'time_limit', stdout, stderr, timeMs })
+        resolve(result)
+      }
+
+      const run = () => {
+        const args = language === 'java' ? ['-cp', dir, 'Main'] : [file]
+        const child = spawn(commands[language], args, { stdio: ['pipe', 'pipe', 'pipe'] })
+        let stdout = ''
+        let stderr = ''
+        let timedOut = false
+        const timer = setTimeout(() => { timedOut = true; child.kill('SIGKILL') }, timeLimitSeconds * 1000)
+        child.stdout.on('data', chunk => { stdout += chunk })
+        child.stderr.on('data', chunk => { stderr += chunk })
+        child.on('close', code => {
+          clearTimeout(timer)
+          const timeMs = Date.now() - started
+          if (timedOut) return finish({ status: 'time_limit', stdout, stderr, timeMs })
+          if (code !== 0) {
+            const syntax = /SyntaxError|IndentationError/.test(stderr)
+            return finish({ status: syntax ? 'compile_error' : 'runtime_error', stdout, stderr, timeMs })
+          }
+          finish({ status: 'ok', stdout, stderr, timeMs })
+        })
+        child.on('error', error => {
+          clearTimeout(timer)
+          finish({ status: 'unavailable', stdout: '', stderr: error.message, timeMs: Date.now() - started })
+        })
+        child.stdin.end(stdin)
+      }
+
+      if (language !== 'java') return run()
+      // Java needs a compile step first. Only trusted reference solutions use
+      // this local path; player code always compiles inside Judge0.
+      const compiling = spawn(compiler, [file], { stdio: ['pipe', 'pipe', 'pipe'] })
+      let compileOutput = ''
+      compiling.stdout.on('data', chunk => { compileOutput += chunk })
+      compiling.stderr.on('data', chunk => { compileOutput += chunk })
+      compiling.on('error', error => finish({ status: 'unavailable', stdout: '', stderr: error.message, timeMs: Date.now() - started }))
+      compiling.on('close', code => {
         if (code !== 0) {
-          const syntax = /SyntaxError|IndentationError/.test(stderr)
-          return resolve({ status: syntax ? 'compile_error' : 'runtime_error', stdout, stderr, timeMs })
+          return finish({ status: 'compile_error', stdout: '', stderr: compileOutput, timeMs: Date.now() - started })
         }
-        resolve({ status: 'ok', stdout, stderr, timeMs })
+        run()
       })
-      child.on('error', error => {
-        clearTimeout(timer)
-        resolve({ status: 'unavailable', stdout: '', stderr: error.message, timeMs: Date.now() - started })
-      })
-      child.stdin.end(stdin)
     })
   }
 }

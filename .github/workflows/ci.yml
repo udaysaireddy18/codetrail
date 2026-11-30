@@ -35,10 +35,14 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm ci
       - name: Module load smoke
         run: node --check server.js
-      - name: Problem set validates with both reference solutions
+      - name: Problem set validates with all reference solutions
         run: npm run validate:problems
       - name: Boot and health probe
         run: |
@@ -96,6 +100,10 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm --prefix backend ci
       - run: npm --prefix frontend ci
       - run: npx playwright install --with-deps chromium

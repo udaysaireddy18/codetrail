@@ -142,8 +142,8 @@ function PlayersPage() {
   return (
     <>
       <Head>
-        <title>Leaderboard - Top Coders | CodeArena</title>
-        <meta name="description" content="See the top competitive programmers on CodeArena. Browse rankings by ELO rating, find players, and challenge them to coding battles." />
+        <title>Leaderboard - Top Coders | CodeTrail</title>
+        <meta name="description" content="See the top competitive programmers on CodeTrail. Browse rankings by ELO rating, find players, and challenge them to coding battles." />
         <link rel="canonical" href="https://codearena.co/players" />
       </Head>
 

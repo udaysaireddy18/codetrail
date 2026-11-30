@@ -4,7 +4,7 @@ const {
   getConsumerQuotaStatus
 } = require('../../shared/codearenaProductMode')
 
-describe('CodeArena consumer product mode', () => {
+describe('CodeTrail consumer product mode', () => {
   it('keeps the hosted consumer product free with its core surfaces enabled', () => {
     expect(CODEARENA_PRODUCT_MODE.consumer).toMatchObject({
       accessModel: 'free',

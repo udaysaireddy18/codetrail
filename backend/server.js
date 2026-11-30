@@ -4534,7 +4534,7 @@ app.post('/api/practice/run', async (req, res) => {
         limit: globalLimitReached ? globalCodeLimit : practiceLimit,
         isPro: false,
         message: globalLimitReached
-          ? 'CodeArena has reached today\'s code-runner capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s code-runner capacity. Please try again tomorrow.'
           : `You've reached today's fair-use limit of ${practiceLimit} practice runs. Try again tomorrow.`
       });
     }
@@ -4639,7 +4639,7 @@ app.post('/api/practice/run-custom', async (req, res) => {
         limit: globalLimitReached ? globalCodeLimit : practiceLimit,
         isPro: false,
         message: globalLimitReached
-          ? 'CodeArena has reached today\'s code-runner capacity. Please try again tomorrow.'
+          ? 'CodeTrail has reached today\'s code-runner capacity. Please try again tomorrow.'
           : `You've reached today's fair-use limit of ${practiceLimit} practice runs. Try again tomorrow.`
       });
     }
@@ -8231,7 +8231,7 @@ io.on('connection', (socket) => {
           testResults: [],
           passed: false,
           error: globalLimitReached
-            ? 'CodeArena has reached today\'s code-runner capacity. Please try again tomorrow.'
+            ? 'CodeTrail has reached today\'s code-runner capacity. Please try again tomorrow.'
             : `You've reached today's fair-use limit of ${userCodeLimit} battle code runs. Try again tomorrow.`,
           limitReached: true,
           globalLimitReached

@@ -82,7 +82,7 @@ export default function ResetPassword() {
     return (
       <>
         <Head>
-          <title>Invalid Link - CodeArena</title>
+          <title>Invalid Link - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex flex-col">
           <FloatingOrbs showCenterOrb />
@@ -136,7 +136,7 @@ export default function ResetPassword() {
     return (
       <>
         <Head>
-          <title>Password Reset - CodeArena</title>
+          <title>Password Reset - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center px-6">
           <FloatingOrbs showCenterOrb />
@@ -173,7 +173,7 @@ export default function ResetPassword() {
   return (
     <>
       <Head>
-        <title>Reset Password - CodeArena</title>
+        <title>Reset Password - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white flex flex-col">

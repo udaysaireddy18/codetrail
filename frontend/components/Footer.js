@@ -190,7 +190,7 @@ export default function Footer({ onFeedbackClick, onBugReportClick, onFeatureReq
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <p className="text-xs text-surface-500" suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} CodeArena. All rights reserved.
+            &copy; {new Date().getFullYear()} CodeTrail. All rights reserved.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

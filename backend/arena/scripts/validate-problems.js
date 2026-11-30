@@ -1,11 +1,11 @@
 'use strict'
 
-// Checks every problem in problems/ against its two reference solutions.
+// Checks every problem in problems/ against its three reference solutions.
 //   node scripts/validate-problems.js            validate
 //   node scripts/validate-problems.js --fill     fill missing "expected" values
 //                                                from the JavaScript reference first
-// A problem is valid only when the JavaScript AND Python references both pass
-// every example and test. The two references are written independently, so a
+// A problem is valid only when the JavaScript, Python and Java references all
+// pass every example and test. The references are written independently, so a
 // mistake in one shows up as a disagreement.
 
 const fs = require('node:fs')
@@ -33,6 +33,7 @@ async function main() {
     const all = [...problem.examples, ...problem.tests]
     const js = fs.readFileSync(path.join(ROOT, 'solutions', `${problem.id}.js`), 'utf8')
     const py = fs.readFileSync(path.join(ROOT, 'solutions', `${problem.id}.py`), 'utf8')
+    const java = fs.readFileSync(path.join(ROOT, 'solutions', `${problem.id}.java`), 'utf8')
 
     if (fill && all.some(t => !('expected' in t))) {
       const run = await runTests({ execute, problem, language: 'javascript', code: js, tests: all.map(t => ({ args: t.args, expected: null })) })
@@ -46,7 +47,7 @@ async function main() {
     }
 
     const problemErrors = []
-    for (const [language, code] of [['javascript', js], ['python', py]]) {
+    for (const [language, code] of [['javascript', js], ['python', py], ['java', java]]) {
       const result = await runTests({ execute, problem, language, code, tests: all })
       if (result.status !== 'passed') {
         const firstBad = result.cases.findIndex(c => !c.passed)
@@ -60,7 +61,7 @@ async function main() {
       failures++
       console.log(`FAIL ${problem.id}: ${problemErrors.join(' | ')}`)
     } else {
-      console.log(`ok   ${problem.id} (${all.length} cases, both references agree)`)
+      console.log(`ok   ${problem.id} (${all.length} cases, all references agree)`)
     }
   }
 

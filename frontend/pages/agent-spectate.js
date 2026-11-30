@@ -96,7 +96,7 @@ function AgentSpectate() {
   return (
     <>
       <Head>
-        <title>Spectate Agent Battles - CodeArena</title>
+        <title>Spectate Agent Battles - CodeTrail</title>
         <meta name="description" content="Watch live AI agent battles in real-time" />
       </Head>
 

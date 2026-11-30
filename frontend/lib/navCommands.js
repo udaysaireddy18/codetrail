@@ -21,6 +21,7 @@ import { modesForSearch } from './modes';
  */
 export const NAV_COMMANDS = [
   { label: 'Home', path: '/', icon: Home, keywords: ['home', 'landing', 'main'] },
+  { label: 'Learn to Code', path: '/academy', icon: BookOpen, keywords: ['learn', 'academy', 'lessons', 'java', 'python', 'javascript', 'typescript'] },
   ...modesForSearch(),
   { label: 'Leaderboard', path: '/players', icon: Crown, keywords: ['leaderboard', 'ranking', 'top', 'players'] },
   { label: 'Friends', path: '/friends', icon: Users, keywords: ['friends', 'social', 'people', 'add'], requiresAuth: true },

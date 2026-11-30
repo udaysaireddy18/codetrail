@@ -1,5 +1,5 @@
 /**
- * Email Service for CodeArena
+ * Email Service for CodeTrail
  * Uses Resend for transactional emails
  */
 
@@ -48,12 +48,12 @@ function getListUnsubscribeUrl(email, type = 'weekly-challenge') {
 }
 
 // Default from address (must be verified in Resend)
-// Production should use EMAIL_FROM=CodeArena <noreply@codearena.co>
-const FROM_EMAIL = process.env.EMAIL_FROM || process.env.FROM_EMAIL || 'CodeArena <onboarding@resend.dev>';
+// Production should use EMAIL_FROM=CodeTrail <noreply@codearena.co>
+const FROM_EMAIL = process.env.EMAIL_FROM || process.env.FROM_EMAIL || 'CodeTrail <onboarding@resend.dev>';
 
 // CAN-SPAM physical mailing address. Required by law in any commercial email footer.
-// Set COMPANY_ADDRESS in env (e.g., "CodeArena, Inc., 123 Main St, San Francisco, CA 94101").
-const COMPANY_ADDRESS = process.env.COMPANY_ADDRESS || 'CodeArena, Inc.';
+// Set COMPANY_ADDRESS in env (e.g., "CodeTrail, Inc., 123 Main St, San Francisco, CA 94101").
+const COMPANY_ADDRESS = process.env.COMPANY_ADDRESS || 'CodeTrail, Inc.';
 
 /**
  * Returns the company address line for inclusion in email footers (CAN-SPAM compliance).
@@ -221,7 +221,7 @@ function generateWeeklyChallengeEmail({ email, username, problem, week, challeng
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekly Challenge - CodeArena</title>
+  <title>Weekly Challenge - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -229,7 +229,7 @@ function generateWeeklyChallengeEmail({ email, username, problem, week, challeng
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header with Urgency -->
@@ -320,7 +320,7 @@ function generateWeeklyChallengeEmail({ email, username, problem, week, challeng
               <p style="margin: 6px 0 0; color: #6b7280; font-size: 11px;">
                 <a href="${unsubscribeUrl}" style="color: #6366f1; text-decoration: none;">Unsubscribe</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeArena</a>
+                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeTrail</a>
                 <br><span style="color:#94a3b8;font-size:12px;">${getCompanyAddressLine()}</span>
               </p>
             </td>
@@ -469,7 +469,7 @@ function generateWeeklyProgressDigestEmail({ username, stats, coachUrl }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Weekly Progress - CodeArena</title>
+  <title>Your Weekly Progress - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -477,7 +477,7 @@ function generateWeeklyProgressDigestEmail({ username, stats, coachUrl }) {
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -584,12 +584,12 @@ function generateWeeklyProgressDigestEmail({ username, stats, coachUrl }) {
           <tr>
             <td style="padding: 24px 40px; text-align: center; border-top: 1px solid #2d2d44;">
               <p style="margin: 0; color: #6b7280; font-size: 12px;">
-                You're receiving this as a CodeArena Pro member.
+                You're receiving this as a CodeTrail Pro member.
               </p>
               <p style="margin: 8px 0 0; color: #6b7280; font-size: 12px;">
                 <a href="${BASE_URL}/settings/profile" style="color: #6366f1; text-decoration: none;">Email Preferences</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeArena</a>
+                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeTrail</a>
               </p>
             </td>
           </tr>
@@ -610,7 +610,7 @@ function generateWeeklyProgressDigestText({ username, stats, coachUrl }) {
   const improvementText = stats.improvement >= 0 ? `+${stats.improvement}%` : `${stats.improvement}%`;
 
   return `
-Your Weekly Progress - CodeArena AI Coach
+Your Weekly Progress - CodeTrail AI Coach
 
 Hey ${username || 'Coder'},
 
@@ -627,7 +627,7 @@ ${stats.focusArea ? `THIS WEEK'S FOCUS\n${stats.focusArea}\n` : ''}
 View your full analysis: ${coachUrl}
 
 ---
-You're receiving this as a CodeArena Pro member.
+You're receiving this as a CodeTrail Pro member.
 Email Preferences: ${BASE_URL}/settings/profile
 `.trim();
 }
@@ -678,7 +678,7 @@ function generateTournamentNotificationEmail({ email, username, tournament, regi
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Tournament - CodeArena</title>
+  <title>New Tournament - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -686,7 +686,7 @@ function generateTournamentNotificationEmail({ email, username, tournament, regi
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -793,7 +793,7 @@ function generateTournamentNotificationEmail({ email, username, tournament, regi
               <p style="margin: 8px 0 0; color: #6b7280; font-size: 12px;">
                 <a href="${unsubscribeUrl}" style="color: #6366f1; text-decoration: none;">Unsubscribe</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeArena</a>
+                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeTrail</a>
                 <br><span style="color:#94a3b8;font-size:12px;">${getCompanyAddressLine()}</span>
               </p>
             </td>
@@ -823,7 +823,7 @@ function generateTournamentNotificationText({ email, username, tournament, regis
   });
 
   return `
-New Tournament Open - CodeArena
+New Tournament Open - CodeTrail
 
 Hey ${username || 'Coder'},
 
@@ -921,7 +921,7 @@ async function sendEmailChangeVerification({ to, username, verifyUrl }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify Your New Email - CodeArena</title>
+  <title>Verify Your New Email - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -929,7 +929,7 @@ async function sendEmailChangeVerification({ to, username, verifyUrl }) {
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background-color: #1a1a2e; border-radius: 16px; overflow: hidden;">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -949,7 +949,7 @@ async function sendEmailChangeVerification({ to, username, verifyUrl }) {
                 Hey ${username || 'there'},
               </p>
               <p style="margin: 12px 0 0; color: #9ca3af; font-size: 15px; line-height: 1.6;">
-                Click the button below to confirm this email address for your CodeArena account.
+                Click the button below to confirm this email address for your CodeTrail account.
               </p>
             </td>
           </tr>
@@ -1003,7 +1003,7 @@ async function sendEmailChangeVerification({ to, username, verifyUrl }) {
                 If you didn't request this change, you can safely ignore this email.
               </p>
               <p style="margin: 0; color: #4b5563; font-size: 11px;">
-                CodeArena - Competitive Coding Battles
+                CodeTrail - Competitive Coding Battles
               </p>
             </td>
           </tr>
@@ -1017,7 +1017,7 @@ async function sendEmailChangeVerification({ to, username, verifyUrl }) {
 
   const text = `Verify Your New Email
 
-Hey ${username || 'there'}, click this link to confirm your new email for your CodeArena account:
+Hey ${username || 'there'}, click this link to confirm your new email for your CodeTrail account:
 
 ${verifyUrl}
 
@@ -1025,7 +1025,7 @@ This link expires in 1 hour. If you didn't request this change, you can safely i
 
   return sendEmail({
     to,
-    subject: 'Verify your new CodeArena email address',
+    subject: 'Verify your new CodeTrail email address',
     html,
     text
   });
@@ -1041,7 +1041,7 @@ async function sendEmailChangeAlert({ to, username, newEmail }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security Alert - CodeArena</title>
+  <title>Security Alert - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1054,7 +1054,7 @@ async function sendEmailChangeAlert({ to, username, newEmail }) {
               <div style="font-size: 48px; margin-bottom: 16px;">&#x1F6A8;</div>
               <h1 style="color: #f59e0b; margin: 0 0 20px; font-size: 24px;">Email Change Requested</h1>
               <p style="color: #e5e7eb; font-size: 16px; line-height: 1.6; margin: 0 0 16px;">
-                Hey ${username || 'there'}, someone requested to change your CodeArena email to:
+                Hey ${username || 'there'}, someone requested to change your CodeTrail email to:
               </p>
               <p style="color: #22d3ee; font-size: 18px; font-weight: bold; margin: 20px 0; padding: 12px 20px; background-color: #1e293b; border-radius: 8px; display: inline-block;">
                 ${newEmail}
@@ -1069,7 +1069,7 @@ async function sendEmailChangeAlert({ to, username, newEmail }) {
           </tr>
           <tr>
             <td style="padding: 20px 40px; background-color: #0f172a; text-align: center; border-top: 1px solid #2d2d44;">
-              <p style="color: #64748b; font-size: 12px; margin: 0;">CodeArena - Competitive Coding Battles</p>
+              <p style="color: #64748b; font-size: 12px; margin: 0;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
         </table>
@@ -1081,7 +1081,7 @@ async function sendEmailChangeAlert({ to, username, newEmail }) {
 
   const text = `Security Alert: Email Change Requested
 
-Hey ${username || 'there'}, someone requested to change your CodeArena email to: ${newEmail}
+Hey ${username || 'there'}, someone requested to change your CodeTrail email to: ${newEmail}
 
 If this was you, no action is needed. The change will complete once the new email is verified.
 
@@ -1089,7 +1089,7 @@ If you didn't request this, please change your password immediately to secure yo
 
   return sendEmail({
     to,
-    subject: 'Security Alert: Email change requested for your CodeArena account',
+    subject: 'Security Alert: Email change requested for your CodeTrail account',
     html,
     text
   });
@@ -1101,7 +1101,7 @@ If you didn't request this, please change your password immediately to secure yo
 async function sendEmailChangeConfirmation({ to, username, isOldEmail = false }) {
   const message = isOldEmail
     ? "Your email address has been successfully changed. This email address is no longer associated with your account."
-    : "Your email address has been successfully updated. This is now your primary email for CodeArena.";
+    : "Your email address has been successfully updated. This is now your primary email for CodeTrail.";
 
   const html = `
 <!DOCTYPE html>
@@ -1109,7 +1109,7 @@ async function sendEmailChangeConfirmation({ to, username, isOldEmail = false })
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Email Changed - CodeArena</title>
+  <title>Email Changed - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1128,7 +1128,7 @@ async function sendEmailChangeConfirmation({ to, username, isOldEmail = false })
           </tr>
           <tr>
             <td style="padding: 20px 40px; background-color: #0f172a; text-align: center; border-top: 1px solid #2d2d44;">
-              <p style="color: #64748b; font-size: 12px; margin: 0;">CodeArena - Competitive Coding Battles</p>
+              <p style="color: #64748b; font-size: 12px; margin: 0;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
         </table>
@@ -1144,7 +1144,7 @@ Hey ${username || 'there'}, ${message}`;
 
   return sendEmail({
     to,
-    subject: 'Your CodeArena email has been changed',
+    subject: 'Your CodeTrail email has been changed',
     html,
     text
   });
@@ -1175,7 +1175,7 @@ async function sendReportNotification({ reportId, reporterUsername, reportedUser
 <html>
 <head>
   <meta charset="utf-8">
-  <title>New User Report - CodeArena</title>
+  <title>New User Report - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1183,7 +1183,7 @@ async function sendReportNotification({ reportId, reporterUsername, reportedUser
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background-color: #1a1a2e; border-radius: 16px; overflow: hidden; border: 1px solid #ef4444;">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '24px 40px 0' })}
 
           <!-- Header -->
@@ -1249,7 +1249,7 @@ async function sendReportNotification({ reportId, reporterUsername, reportedUser
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
               <p style="margin: 0; color: #6b7280; font-size: 12px;">
-                CodeArena Moderation System
+                CodeTrail Moderation System
               </p>
             </td>
           </tr>
@@ -1329,7 +1329,7 @@ async function sendStudentVerificationEmail({ to, username, verifyUrl }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify Your Student Status - CodeArena</title>
+  <title>Verify Your Student Status - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1337,7 +1337,7 @@ async function sendStudentVerificationEmail({ to, username, verifyUrl }) {
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background-color: #1a1a2e; border-radius: 16px; overflow: hidden;">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -1410,7 +1410,7 @@ async function sendStudentVerificationEmail({ to, username, verifyUrl }) {
                 If you didn't request this, you can safely ignore this email.
               </p>
               <p style="margin: 0; color: #4b5563; font-size: 11px;">
-                CodeArena - Competitive Coding Battles
+                CodeTrail - Competitive Coding Battles
               </p>
             </td>
           </tr>
@@ -1422,7 +1422,7 @@ async function sendStudentVerificationEmail({ to, username, verifyUrl }) {
 </body>
 </html>`;
 
-  const text = `Verify Your Student Status - CodeArena
+  const text = `Verify Your Student Status - CodeTrail
 
 Hey ${username || 'there'},
 
@@ -1442,7 +1442,7 @@ This link expires in 24 hours. If you didn't request this, you can safely ignore
   // created in the database - we need to ensure the email actually gets delivered
   return sendEmailWithRetry({
     to,
-    subject: 'Verify your student status - CodeArena',
+    subject: 'Verify your student status - CodeTrail',
     html,
     text
   });
@@ -1516,7 +1516,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You have activity waiting - CodeArena</title>
+  <title>You have activity waiting - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1524,7 +1524,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -1535,7 +1535,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
                 You've got notifications
               </h1>
               <p style="margin: 8px 0 0; color: #9ca3af; font-size: 14px;">
-                Activity waiting for you on CodeArena
+                Activity waiting for you on CodeTrail
               </p>
             </td>
           </tr>
@@ -1547,7 +1547,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
                 Hey ${username || 'Coder'},
               </p>
               <p style="margin: 12px 0 0; color: #9ca3af; font-size: 15px; line-height: 1.6;">
-                You've got activity on CodeArena - check it out!
+                You've got activity on CodeTrail - check it out!
               </p>
             </td>
           </tr>
@@ -1622,7 +1622,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
           <tr>
             <td style="padding: 10px 40px 40px; text-align: center;">
               <a href="${BASE_URL}" style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; padding: 16px 40px; border-radius: 12px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);">
-                Open CodeArena &rarr;
+                Open CodeTrail &rarr;
               </a>
             </td>
           </tr>
@@ -1631,7 +1631,7 @@ function generateActivityReminderEmail({ email, username, friendRequests, messag
           <tr>
             <td style="padding: 24px 40px; text-align: center; border-top: 1px solid #2d2d44;">
               <p style="margin: 0; color: #6b7280; font-size: 12px;">
-                You're receiving this because you have unread activity on CodeArena.
+                You're receiving this because you have unread activity on CodeTrail.
               </p>
               <p style="margin: 8px 0 0; color: #6b7280; font-size: 12px;">
                 <a href="${unsubscribeUrl}" style="color: #6366f1; text-decoration: none;">Unsubscribe from activity reminders</a>
@@ -1659,11 +1659,11 @@ function generateActivityReminderText({ email, username, friendRequests, message
   const friendsUrl = `${BASE_URL}/friends`;
   const messagesUrl = `${BASE_URL}/messages`;
 
-  let text = `You've got notifications waiting - CodeArena
+  let text = `You've got notifications waiting - CodeTrail
 
 Hey ${username || 'Coder'},
 
-You've got activity on CodeArena - check it out!
+You've got activity on CodeTrail - check it out!
 
 `;
 
@@ -1702,7 +1702,7 @@ Read messages: ${messagesUrl}
   }
 
   text += `---
-You're receiving this because you have unread activity on CodeArena.
+You're receiving this because you have unread activity on CodeTrail.
 Unsubscribe: ${unsubscribeUrl}
 ${getCompanyAddressLine()}`;
 
@@ -1718,13 +1718,13 @@ async function sendActivityReminderEmail({ email, username, friendRequests, mess
   const text = generateActivityReminderText({ email, username, friendRequests, messages, friendRequestCount, messageCount });
 
   // Build subject line based on activity
-  let subject = 'You have activity waiting on CodeArena';
+  let subject = 'You have activity waiting on CodeTrail';
   if (friendRequestCount > 0 && messageCount > 0) {
     subject = `${friendRequestCount} friend request${friendRequestCount > 1 ? 's' : ''} and ${messageCount} message${messageCount > 1 ? 's' : ''} waiting`;
   } else if (friendRequestCount > 0) {
-    subject = `${friendRequestCount} friend request${friendRequestCount > 1 ? 's' : ''} waiting on CodeArena`;
+    subject = `${friendRequestCount} friend request${friendRequestCount > 1 ? 's' : ''} waiting on CodeTrail`;
   } else if (messageCount > 0) {
-    subject = `${messageCount} unread message${messageCount > 1 ? 's' : ''} on CodeArena`;
+    subject = `${messageCount} unread message${messageCount > 1 ? 's' : ''} on CodeTrail`;
   }
 
   return sendEmail({
@@ -1775,7 +1775,7 @@ function generateWeeklyMessageDigestEmail({ username, senders, totalMessages }) 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Weekly Messages - CodeArena</title>
+  <title>Your Weekly Messages - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1783,7 +1783,7 @@ function generateWeeklyMessageDigestEmail({ username, senders, totalMessages }) 
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -1799,7 +1799,7 @@ function generateWeeklyMessageDigestEmail({ username, senders, totalMessages }) 
           <tr>
             <td style="padding: 30px 40px 16px;">
               <p style="margin: 0; color: #e5e7eb; font-size: 16px; line-height: 1.6;">Hey ${escapeHtml(username || 'there')},</p>
-              <p style="margin: 12px 0 0; color: #9ca3af; font-size: 15px; line-height: 1.6;">Here's a summary of the messages waiting for you on CodeArena.</p>
+              <p style="margin: 12px 0 0; color: #9ca3af; font-size: 15px; line-height: 1.6;">Here's a summary of the messages waiting for you on CodeTrail.</p>
             </td>
           </tr>
 
@@ -1815,7 +1815,7 @@ function generateWeeklyMessageDigestEmail({ username, senders, totalMessages }) 
           <tr>
             <td style="padding: 8px 40px 32px; text-align: center;">
               <a href="${BASE_URL}/messages" style="display: inline-block; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600;">
-                Reply in CodeArena
+                Reply in CodeTrail
               </a>
             </td>
           </tr>
@@ -1850,11 +1850,11 @@ function escapeHtml(str) {
 
 function generateWeeklyMessageDigestText({ username, senders, totalMessages }) {
   const lines = [
-    `Your Weekly Messages, CodeArena`,
+    `Your Weekly Messages, CodeTrail`,
     ``,
     `Hey ${username || 'there'},`,
     ``,
-    `You received ${totalMessages} message${totalMessages !== 1 ? 's' : ''} this week on CodeArena.`,
+    `You received ${totalMessages} message${totalMessages !== 1 ? 's' : ''} this week on CodeTrail.`,
     ``
   ];
 
@@ -1880,7 +1880,7 @@ async function sendWeeklyMessageDigest({ email, username, senders, totalMessages
 
   return sendEmail({
     to: email,
-    subject: `You have ${totalMessages} message${totalMessages !== 1 ? 's' : ''} waiting on CodeArena`,
+    subject: `You have ${totalMessages} message${totalMessages !== 1 ? 's' : ''} waiting on CodeTrail`,
     html,
     text,
     listUnsubscribe: unsubscribeUrl
@@ -1904,7 +1904,7 @@ function generateStudentExpirationWarningEmail({ username, daysUntilExpiry, stud
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Verification Expiring - CodeArena</title>
+  <title>Student Verification Expiring - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -1912,7 +1912,7 @@ function generateStudentExpirationWarningEmail({ username, daysUntilExpiry, stud
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -1935,7 +1935,7 @@ function generateStudentExpirationWarningEmail({ username, daysUntilExpiry, stud
                 Hey ${username || 'there'},
               </p>
               <p style="margin: 12px 0 0; color: #9ca3af; font-size: 15px; line-height: 1.6;">
-                Your student verification for CodeArena is expiring in <strong style="color: ${urgencyColor};">${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'}</strong>.
+                Your student verification for CodeTrail is expiring in <strong style="color: ${urgencyColor};">${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'}</strong>.
               </p>
             </td>
           </tr>
@@ -1995,7 +1995,7 @@ function generateStudentExpirationWarningEmail({ username, daysUntilExpiry, stud
               <p style="margin: 8px 0 0; color: #6b7280; font-size: 12px;">
                 <a href="${BASE_URL}/settings/profile" style="color: #6366f1; text-decoration: none;">Account Settings</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeArena</a>
+                <a href="${BASE_URL}" style="color: #6366f1; text-decoration: none;">CodeTrail</a>
               </p>
             </td>
           </tr>
@@ -2014,11 +2014,11 @@ function generateStudentExpirationWarningEmail({ username, daysUntilExpiry, stud
  */
 function generateStudentExpirationWarningText({ username, daysUntilExpiry, studentEmail, reverifyUrl }) {
   return `
-Student Plan Expiring Soon - CodeArena
+Student Plan Expiring Soon - CodeTrail
 
 Hey ${username || 'there'},
 
-Your student verification for CodeArena is expiring in ${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'}.
+Your student verification for CodeTrail is expiring in ${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'}.
 
 CURRENT STATUS
 - Student Email: ${studentEmail}
@@ -2049,14 +2049,14 @@ async function sendStudentExpirationWarningEmail({ email, username, daysUntilExp
 
   return sendEmail({
     to: email,
-    subject: `Your student verification expires in ${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'} - CodeArena`,
+    subject: `Your student verification expires in ${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'} - CodeTrail`,
     html,
     text
   });
 }
 
 /**
- * Generate weekly changelog email HTML (CodeArena branded)
+ * Generate weekly changelog email HTML (CodeTrail branded)
  * @param {object} options
  * @param {string} options.username - User's display name
  * @param {string[]} options.changes - Array of changelog entries
@@ -2166,7 +2166,7 @@ function generateWeeklyChangelogEmail({ username, changes, unsubscribeUrl }) {
           <tr>
             <td style="padding-top: 24px; color: #71717A; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
               Happy coding,<br>
-              <span style="color: #A1A1AA;">The CodeArena Team</span>
+              <span style="color: #A1A1AA;">The CodeTrail Team</span>
             </td>
           </tr>
 
@@ -2192,7 +2192,7 @@ function generateWeeklyChangelogEmail({ username, changes, unsubscribeUrl }) {
                 </tr>
                 <tr>
                   <td align="center" style="padding-top: 16px; color: #3F3F46; font-size: 11px;">
-                    <a href="${unsubscribeUrl}" style="color: #3F3F46; text-decoration: underline;">Unsubscribe</a> &bull; CodeArena, Inc.
+                    <a href="${unsubscribeUrl}" style="color: #3F3F46; text-decoration: underline;">Unsubscribe</a> &bull; CodeTrail, Inc.
                     <br><span style="color:#94a3b8;font-size:12px;">${getCompanyAddressLine()}</span>
                   </td>
                 </tr>
@@ -2240,7 +2240,7 @@ Check it out: ${BASE_URL}/battle
 ---
 
 Happy coding,
-The CodeArena Team
+The CodeTrail Team
 
 Follow us on LinkedIn: https://www.linkedin.com/company/codearenateam/
 Join our Discord: https://discord.gg/Tw7cA7YZsG
@@ -2393,7 +2393,7 @@ async function send2FAEnabledEmail({ to, username, ipAddress, deviceInfo }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2FA Enabled - CodeArena</title>
+  <title>2FA Enabled - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -2418,7 +2418,7 @@ async function send2FAEnabledEmail({ to, username, ipAddress, deviceInfo }) {
                 Hey ${username || 'there'},
               </p>
               <p style="margin: 0 0 20px; color: #9ca3af; font-size: 15px; line-height: 1.6;">
-                Two-factor authentication has been <strong style="color: #22c55e;">successfully enabled</strong> on your CodeArena account. Your account is now more secure!
+                Two-factor authentication has been <strong style="color: #22c55e;">successfully enabled</strong> on your CodeTrail account. Your account is now more secure!
               </p>
 
               <!-- Details Card -->
@@ -2477,7 +2477,7 @@ async function send2FAEnabledEmail({ to, username, ipAddress, deviceInfo }) {
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
-              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeArena - Competitive Coding Battles</p>
+              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
 
@@ -2492,7 +2492,7 @@ async function send2FAEnabledEmail({ to, username, ipAddress, deviceInfo }) {
 
 Hey ${username || 'there'},
 
-Two-factor authentication has been successfully enabled on your CodeArena account.
+Two-factor authentication has been successfully enabled on your CodeTrail account.
 
 SECURITY DETAILS
 - Date & Time: ${dateStr}
@@ -2507,7 +2507,7 @@ Security Settings: ${settingsUrl}`;
 
   return sendEmail({
     to,
-    subject: 'Two-Factor Authentication Enabled - CodeArena',
+    subject: 'Two-Factor Authentication Enabled - CodeTrail',
     html,
     text
   });
@@ -2535,7 +2535,7 @@ async function send2FADisabledEmail({ to, username, ipAddress, deviceInfo }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2FA Disabled - CodeArena</title>
+  <title>2FA Disabled - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -2560,7 +2560,7 @@ async function send2FADisabledEmail({ to, username, ipAddress, deviceInfo }) {
                 Hey ${username || 'there'},
               </p>
               <p style="margin: 0 0 20px; color: #9ca3af; font-size: 15px; line-height: 1.6;">
-                Two-factor authentication has been <strong style="color: #f59e0b;">disabled</strong> on your CodeArena account.
+                Two-factor authentication has been <strong style="color: #f59e0b;">disabled</strong> on your CodeTrail account.
               </p>
 
               <!-- Warning Card -->
@@ -2625,7 +2625,7 @@ async function send2FADisabledEmail({ to, username, ipAddress, deviceInfo }) {
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
-              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeArena - Competitive Coding Battles</p>
+              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
 
@@ -2640,7 +2640,7 @@ async function send2FADisabledEmail({ to, username, ipAddress, deviceInfo }) {
 
 Hey ${username || 'there'},
 
-Two-factor authentication has been disabled on your CodeArena account.
+Two-factor authentication has been disabled on your CodeTrail account.
 
 SECURITY WARNING
 Your account is now protected only by your password. We strongly recommend re-enabling 2FA for enhanced security.
@@ -2656,7 +2656,7 @@ Re-enable 2FA: ${settingsUrl}`;
 
   return sendEmail({
     to,
-    subject: 'Security Alert: Two-Factor Authentication Disabled - CodeArena',
+    subject: 'Security Alert: Two-Factor Authentication Disabled - CodeTrail',
     html,
     text
   });
@@ -2686,7 +2686,7 @@ async function sendNewTrustedDeviceEmail({ to, username, deviceName, browser, os
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Trusted Device - CodeArena</title>
+  <title>New Trusted Device - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -2694,7 +2694,7 @@ async function sendNewTrustedDeviceEmail({ to, username, deviceName, browser, os
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -2771,7 +2771,7 @@ async function sendNewTrustedDeviceEmail({ to, username, deviceName, browser, os
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
-              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeArena - Competitive Coding Battles</p>
+              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
 
@@ -2800,7 +2800,7 @@ Manage Trusted Devices: ${settingsUrl}`;
 
   return sendEmail({
     to,
-    subject: 'New Trusted Device Added - CodeArena',
+    subject: 'New Trusted Device Added - CodeTrail',
     html,
     text
   });
@@ -2828,7 +2828,7 @@ async function sendBackupCodesRegeneratedEmail({ to, username, ipAddress, device
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Backup Codes Regenerated - CodeArena</title>
+  <title>Backup Codes Regenerated - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -2836,7 +2836,7 @@ async function sendBackupCodesRegeneratedEmail({ to, username, ipAddress, device
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -2921,7 +2921,7 @@ async function sendBackupCodesRegeneratedEmail({ to, username, ipAddress, device
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
-              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeArena - Competitive Coding Battles</p>
+              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
 
@@ -2952,7 +2952,7 @@ Security Settings: ${settingsUrl}`;
 
   return sendEmail({
     to,
-    subject: 'Backup Codes Regenerated - CodeArena',
+    subject: 'Backup Codes Regenerated - CodeTrail',
     html,
     text
   });
@@ -2975,8 +2975,8 @@ async function sendPaymentFailedEmail({ to, username, attemptCount, proRevoked =
     : 'Payment Failed - Action Required';
 
   const subject = proRevoked
-    ? 'Pro Subscription Cancelled - CodeArena'
-    : 'Payment Failed - CodeArena';
+    ? 'Pro Subscription Cancelled - CodeTrail'
+    : 'Payment Failed - CodeTrail';
 
   const mainMessage = proRevoked
     ? `We were unable to process your payment after multiple attempts, and your Pro subscription has been cancelled. You'll still have access to all free features.`
@@ -2998,7 +2998,7 @@ async function sendPaymentFailedEmail({ to, username, attemptCount, proRevoked =
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} - CodeArena</title>
+  <title>${title} - CodeTrail</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0f0f23; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0f0f23; padding: 40px 20px;">
@@ -3006,7 +3006,7 @@ async function sendPaymentFailedEmail({ to, username, attemptCount, proRevoked =
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
 
-          <!-- CodeArena Logo -->
+          <!-- CodeTrail Logo -->
           ${getEmailLogoHtml({ align: 'center', padding: '32px 40px 0' })}
 
           <!-- Header -->
@@ -3055,7 +3055,7 @@ async function sendPaymentFailedEmail({ to, username, attemptCount, proRevoked =
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 40px; background-color: #12121f; border-top: 1px solid #2d2d44; text-align: center;">
-              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeArena - Competitive Coding Battles</p>
+              <p style="margin: 0; color: #6b7280; font-size: 12px;">CodeTrail - Competitive Coding Battles</p>
             </td>
           </tr>
 
@@ -3120,7 +3120,7 @@ async function sendReferralCompletedEmail({ to, referrerUsername, refereeUsernam
         </p>
 
         <p style="color: #e2e8f0; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
-          Great news! Your friend <strong style="color: #22d3ee;">${refereeUsername}</strong> just created their first game on CodeArena.
+          Great news! Your friend <strong style="color: #22d3ee;">${refereeUsername}</strong> just created their first game on CodeTrail.
         </p>
 
         <div style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.1)); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 12px; padding: 20px; text-align: center; margin: 24px 0;">
@@ -3146,7 +3146,7 @@ async function sendReferralCompletedEmail({ to, referrerUsername, refereeUsernam
         </div>
       </div>
       <div style="padding: 20px; background: #0f172a; text-align: center; color: #64748b; font-size: 12px;">
-        <p style="margin: 0;">CodeArena - Create Games with AI</p>
+        <p style="margin: 0;">CodeTrail - Create Games with AI</p>
       </div>
     </div>
   `;
@@ -3155,7 +3155,7 @@ async function sendReferralCompletedEmail({ to, referrerUsername, refereeUsernam
 
 Hey ${referrerUsername},
 
-Great news! Your friend ${refereeUsername} just created their first game on CodeArena.
+Great news! Your friend ${refereeUsername} just created their first game on CodeTrail.
 
 Referral Reward: +${creditsEarned} Credits
 Your balance: ${totalCredits} credits

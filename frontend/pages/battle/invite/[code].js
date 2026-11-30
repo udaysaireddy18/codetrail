@@ -207,7 +207,7 @@ export default function BattleInvitePage() {
         <title>
           {inviteInfo
             ? `${inviteInfo.inviterUsername} invited you to battle!`
-            : 'Battle Invite'} - CodeArena
+            : 'Battle Invite'} - CodeTrail
         </title>
       </Head>
 

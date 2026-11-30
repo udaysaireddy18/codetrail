@@ -313,7 +313,7 @@ export default function Register() {
     return (
       <>
         <Head>
-          <title>Registration Successful - CodeArena</title>
+          <title>Registration Successful - CodeTrail</title>
         </Head>
         <div className="min-h-screen bg-surface-950 text-white flex items-center justify-center px-6">
           <div className="text-center">
@@ -332,7 +332,7 @@ export default function Register() {
   if (twoFactorChallenge) {
     return (
       <div className="min-h-[100dvh] bg-surface-950 text-white flex items-center justify-center p-4">
-        <Head><title>Verify Sign-In - CodeArena</title></Head>
+        <Head><title>Verify Sign-In - CodeTrail</title></Head>
         <TwoFactorLogin
           tempToken={twoFactorChallenge.tempToken}
           username={twoFactorChallenge.email || 'Google User'}
@@ -354,8 +354,8 @@ export default function Register() {
   return (
     <>
       <Head>
-        <title>Create Account - CodeArena</title>
-        <meta name="description" content="Join CodeArena to practice coding and prompting, compete in live battles, create games, and meet other developers." />
+        <title>Create Account - CodeTrail</title>
+        <meta name="description" content="Join CodeTrail to practice coding and prompting, compete in live battles, create games, and meet other developers." />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
@@ -387,7 +387,7 @@ export default function Register() {
                       <Gift className="h-5 w-5 text-green-400" />
                     </div>
                     <div>
-                      <div className="text-white font-semibold">{referralInfo.referrerUsername} invited you to CodeArena</div>
+                      <div className="text-white font-semibold">{referralInfo.referrerUsername} invited you to CodeTrail</div>
                       <div className="text-sm text-green-400">Create an account to practice, battle, and build together.</div>
                     </div>
                   </div>
@@ -800,7 +800,7 @@ export default function Register() {
               {/* Login Link */}
               <div className="mt-6 text-center">
                 <p className="text-surface-400">
-                  Already on CodeArena?{' '}
+                  Already on CodeTrail?{' '}
                   <Link
                     href="/login"
                     className="text-primary-400 hover:underline transition-all"

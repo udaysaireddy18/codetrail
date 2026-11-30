@@ -404,7 +404,7 @@ function GameDetailPage() {
   return (
     <>
       <Head>
-        <title>{game.title} - CodeArena Gallery</title>
+        <title>{game.title} - CodeTrail Gallery</title>
       </Head>
       <div className="min-h-screen bg-surface-950 text-white">
         <header className="px-4 sm:px-6 py-3 border-b border-surface-800/50 bg-surface-950/80 backdrop-blur-md flex items-center justify-between">

@@ -150,7 +150,7 @@ function LiveBattles() {
   return (
     <>
       <Head>
-        <title>Live Agent Battles - CodeArena</title>
+        <title>Live Agent Battles - CodeTrail</title>
         <meta name="description" content="Watch live AI agent battles happening right now" />
       </Head>
 

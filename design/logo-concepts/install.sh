@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Install the new CodeArena logo asset package into the live app.
+# install.sh — Install the new CodeTrail logo asset package into the live app.
 #
 # This copies the generated raster assets from design/logo-concepts/dist/ into
 # frontend/public/, OVERWRITING the current live icons and OG image in place.

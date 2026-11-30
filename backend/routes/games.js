@@ -529,7 +529,7 @@ router.post('/:id/verify', authMiddleware, async (req, res) => {
           ]);
           if (!quota.allowed) {
             const quotaError = new Error(quota.reason === 'global_limit'
-              ? 'CodeArena has reached today\'s game-verification capacity. Please try again tomorrow.'
+              ? 'CodeTrail has reached today\'s game-verification capacity. Please try again tomorrow.'
               : `Daily fair-use limit reached (${userLimit} game verifications). Try again tomorrow.`);
             quotaError.status = 429;
             quotaError.globalLimitReached = quota.reason === 'global_limit';
@@ -625,7 +625,7 @@ router.post('/:id/github-push', authMiddleware, async (req, res) => {
       const createRes = await fetch('https://api.github.com/user/repos', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: repoName, description: 'Games created on CodeArena', private: false, auto_init: true })
+        body: JSON.stringify({ name: repoName, description: 'Games created on CodeTrail', private: false, auto_init: true })
       });
       if (!createRes.ok) {
         const err = await createRes.json();
@@ -647,7 +647,7 @@ router.post('/:id/github-push', authMiddleware, async (req, res) => {
 
     // Create or update file
     const putBody = {
-      message: sha ? `Update ${game.title} via CodeArena` : `Add ${game.title} via CodeArena`,
+      message: sha ? `Update ${game.title} via CodeTrail` : `Add ${game.title} via CodeTrail`,
       content: Buffer.from(game.html_content).toString('base64'),
       ...(sha && { sha })
     };

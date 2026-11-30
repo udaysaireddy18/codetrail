@@ -95,7 +95,7 @@ export default function EmailSubscribersAdminPage() {
   return (
     <>
       <Head>
-        <title>Email Subscribers - CodeArena Admin</title>
+        <title>Email Subscribers - CodeTrail Admin</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

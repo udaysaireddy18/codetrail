@@ -1,8 +1,8 @@
-# Writing a CodeArena problem
+# Writing a CodeTrail problem
 
-Every problem is one JSON file in `problems/` plus two reference solutions in
-`solutions/`, one in JavaScript and one in Python. A problem is accepted only
-when both references pass every example and test. Write the two solutions
+Every problem is one JSON file in `problems/` plus three reference solutions in
+`solutions/`, one each in JavaScript, Python and Java. A problem is accepted only
+when all three references pass every example and test. Write the solutions
 independently: when they disagree, one of them (or a test) is wrong.
 
 ## File format
@@ -31,6 +31,9 @@ independently: when they disagree, one of them (or a test) is wrong.
   (the returned list may be in any order).
 - Arguments and results must be plain JSON: numbers, strings, booleans, null,
   lists and objects.
+- Java references are a package-private `class Solution` with a static method
+  named after `function.name`. The generated signature is in
+  `starterCode.java`, and imports at the top of the file are preserved.
 - Include edge cases (empty input, single item, ties) and at least one large
   test that rules out a too-slow approach when the problem asks for one.
 
@@ -40,11 +43,11 @@ From `backend/`:
 
 ```bash
 node arena/scripts/validate-problems.js --fill my-problem   # fills missing "expected" from the JS reference
-npm run validate:problems                                   # every problem, both languages
+npm run validate:problems                                   # every problem, all three languages
 ```
 
 `--fill` only fills values that are missing. Review the filled values: the
-Python reference must then agree with them.
+Python and Java references must then agree with them.
 
 ## Originality
 

@@ -22,8 +22,8 @@ export default function Privacy() {
   return (
     <>
       <Head>
-        <title>Privacy Policy - CodeArena</title>
-        <meta name="description" content="Privacy Policy for CodeArena. Learn how we collect, use, and protect your personal information and coding data." />
+        <title>Privacy Policy - CodeTrail</title>
+        <meta name="description" content="Privacy Policy for CodeTrail. Learn how we collect, use, and protect your personal information and coding data." />
         <link rel="canonical" href="https://codearena.co/privacy" />
         <meta name="robots" content="index, follow" />
       </Head>
@@ -46,7 +46,7 @@ export default function Privacy() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Introduction</h2>
                 <p className="text-surface-300 leading-relaxed">
-                  CodeArena ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services at codearena.co (the "Service").
+                  CodeTrail ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services at codearena.co (the "Service").
                 </p>
                 <p className="text-surface-300 leading-relaxed mt-4">
                   By using the service, you agree to the collection and use of information in accordance with this policy.
@@ -161,7 +161,7 @@ export default function Privacy() {
                   <strong>Categories of Personal Information Collected:</strong> In the past 12 months, we have collected: identifiers (username, email), commercial information (subscription status), internet activity (usage data, battle history), and inferences (skill ratings).
                 </p>
                 <p className="text-surface-300 mb-3">
-                  <strong>Do Not Sell My Personal Information:</strong> CodeArena does not sell, rent, or trade your personal information to third parties for monetary consideration.
+                  <strong>Do Not Sell My Personal Information:</strong> CodeTrail does not sell, rent, or trade your personal information to third parties for monetary consideration.
                 </p>
                 <p className="text-surface-300">
                   To exercise your California privacy rights, email us at{' '}
@@ -194,7 +194,7 @@ export default function Privacy() {
                       <span className="w-2 h-2 bg-blue-400 rounded-full"></span>
                       Analytics Cookies
                     </h3>
-                    <p className="text-surface-400 text-sm mb-2">Optional: help us improve CodeArena</p>
+                    <p className="text-surface-400 text-sm mb-2">Optional: help us improve CodeTrail</p>
                     <ul className="text-surface-300 text-sm space-y-1 list-disc list-inside">
                       <li>Page views and feature usage statistics</li>
                       <li>Performance metrics and error tracking</li>
@@ -282,7 +282,7 @@ export default function Privacy() {
                   </a>
                 </p>
                 <address className="text-surface-400 text-sm not-italic mb-4">
-                  CodeArena<br />
+                  CodeTrail<br />
                   447 Sutter St, Ste 506-1440<br />
                   San Francisco, CA 94108
                 </address>
@@ -306,7 +306,7 @@ export default function Privacy() {
                 <Link href="/terms" className="text-surface-400 hover:text-white transition-colors text-sm">Terms</Link>
               </nav>
               <p className="text-surface-500 text-sm" suppressHydrationWarning>
-                © {new Date().getFullYear()} CodeArena. All rights reserved.
+                © {new Date().getFullYear()} CodeTrail. All rights reserved.
               </p>
             </div>
           </footer>

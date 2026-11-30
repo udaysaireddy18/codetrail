@@ -6,7 +6,7 @@ const uuid = '2aee67f0-45d6-4aab-a4c3-366727d15e98'
 const publicId = `${AVATAR_FOLDER}/user_${owner}_${uuid}`
 const url = `https://res.cloudinary.com/${cloudName}/image/upload/v123/${publicId}.webp`
 
-describe('CodeArena avatar storage isolation', () => {
+describe('CodeTrail avatar storage isolation', () => {
   test('uploads use a dedicated namespace, unique full UUIDs and cannot overwrite assets', () => {
     const first = cloudinaryAvatarUploadOptions(owner)
     const second = cloudinaryAvatarUploadOptions(owner)

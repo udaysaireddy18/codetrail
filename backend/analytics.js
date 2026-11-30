@@ -1,7 +1,7 @@
 /**
  * Unified Analytics Module
  *
- * Consolidates all analytics tracking for CodeArena MVP:
+ * Consolidates all analytics tracking for CodeTrail MVP:
  * - Mixpanel events (source of truth)
  * - Aggregated statistics (derived from Mixpanel events)
  */

@@ -46,7 +46,7 @@ async function consumePromptBattleModelQuota(userId, modelId) {
   ])
   if (!quota.allowed) {
     const error = new Error(quota.reason === 'global_limit'
-      ? 'CodeArena has reached today\'s prompt capacity. Please try again tomorrow.'
+      ? 'CodeTrail has reached today\'s prompt capacity. Please try again tomorrow.'
       : `You've reached today's fair-use limit of ${userLimit} prompt-battle model runs. Try again tomorrow.`)
     error.code = quota.reason
     throw error

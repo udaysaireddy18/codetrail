@@ -208,7 +208,7 @@ function TournamentsPage() {
   return (
     <>
       <Head>
-        <title>Tournaments - CodeArena</title>
+        <title>Tournaments - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-background">

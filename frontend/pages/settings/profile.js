@@ -352,7 +352,7 @@ function ProfileSettings() {
   return (
     <>
       <Head>
-        <title>Settings - CodeArena</title>
+        <title>Settings - CodeTrail</title>
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">
@@ -1089,7 +1089,7 @@ function ProfileSettings() {
                       icon={User}
                       iconColor="text-warning"
                       title="Access"
-                      description="CodeArena is free"
+                      description="CodeTrail is free"
                     >
                       <div className={`p-4 rounded-xl border ${user?.is_pro ? 'bg-surface-800 border-primary-500/20' : 'bg-surface-800/50 border-surface-700'}`}>
                         <div className="flex items-center justify-between">
@@ -1099,7 +1099,7 @@ function ProfileSettings() {
                             </div>
                             <div>
                               <h3 className="font-medium text-white">
-                                Free CodeArena
+                                Free CodeTrail
                               </h3>
                               <p className="text-sm text-surface-400">
                                 Battles, Practice, CreatorArena, rankings, and social features included
@@ -1166,7 +1166,7 @@ function ProfileSettings() {
                       id="help-section"
                       icon={HelpCircle}
                       title="Help & Support"
-                      description="Get help with CodeArena"
+                      description="Get help with CodeTrail"
                     >
                       <button
                         type="button"

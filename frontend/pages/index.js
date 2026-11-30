@@ -89,8 +89,8 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>CodeArena - Practice, Battle, and Build Together</title>
-        <meta name="description" content="Practice coding and prompting, battle developers live, challenge friends, climb rankings, and create community coding games on CodeArena." />
+        <title>CodeTrail - Practice, Battle, and Build Together</title>
+        <meta name="description" content="Practice coding and prompting, battle developers live, challenge friends, climb rankings, and create community coding games on CodeTrail." />
         <link rel="canonical" href="https://codearena.co" />
       </Head>
 

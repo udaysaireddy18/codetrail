@@ -104,7 +104,7 @@ export default function ReportProblemModal({ isOpen, onClose, problemId, problem
               <CheckCircle className="h-7 w-7 text-green-400" />
             </div>
             <h3 className="text-lg font-semibold text-white mb-1">Report Submitted</h3>
-            <p className="text-surface-400 text-sm">Thanks for helping improve CodeArena.</p>
+            <p className="text-surface-400 text-sm">Thanks for helping improve CodeTrail.</p>
           </motion.div>
         ) : (
           <form onSubmit={handleSubmit}>

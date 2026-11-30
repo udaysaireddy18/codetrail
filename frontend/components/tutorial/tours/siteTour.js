@@ -10,7 +10,7 @@ import {
 
 export const siteTour = {
   id: 'site',
-  name: 'CodeArena Welcome Tour',
+  name: 'CodeTrail Welcome Tour',
   version: 1,
   requiredPath: '/', // Start on homepage
   steps: [
@@ -19,9 +19,9 @@ export const siteTour = {
       target: '[data-tour-step="hero-section"]',
       position: 'bottom',
       icon: Sparkles,
-      title: 'Welcome to CodeArena!',
+      title: 'Welcome to CodeTrail!',
       subtitle: 'Your competitive coding journey starts here',
-      content: 'CodeArena is where developers battle head-to-head in real-time coding challenges. Let\'s take a quick tour of everything you can do here.',
+      content: 'CodeTrail is where developers battle head-to-head in real-time coding challenges. Let\'s take a quick tour of everything you can do here.',
       tip: 'This tour takes about 2-3 minutes. Use arrow keys to navigate.',
       spotlightPadding: 20,
     },
@@ -32,7 +32,7 @@ export const siteTour = {
       icon: Target,
       title: 'Practice Mode',
       subtitle: 'Train at your own pace',
-      content: 'Sharpen your skills without pressure. Quick original problems in JavaScript, Python, and TypeScript. Perfect for warming up before ranked battles.',
+      content: 'Sharpen your skills without pressure. Quick original problems in JavaScript, Python, TypeScript, and Java. Perfect for warming up before ranked battles.',
       tip: 'Pro tip: Practice problems help you learn patterns that appear in battles.',
       spotlightPadding: 8,
     },

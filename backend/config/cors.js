@@ -1,5 +1,5 @@
 const {
-  enforceCodeArenaProductionUrl
+  enforceCodeTrailProductionUrl
 } = require('../../shared/deploymentIsolation')
 
 const LOCAL_ORIGINS = [
@@ -27,7 +27,7 @@ function buildAllowedOrigins(env = process.env) {
   const isProduction = env.NODE_ENV === 'production'
   const configuredOrigins = parseConfiguredOrigins(env.CORS_ALLOWED_ORIGINS)
   const productionOrigins = configuredOrigins.map(origin => (
-    enforceCodeArenaProductionUrl(origin, 'CORS_ALLOWED_ORIGINS', isProduction, env)
+    enforceCodeTrailProductionUrl(origin, 'CORS_ALLOWED_ORIGINS', isProduction, env)
   ))
 
   return [
