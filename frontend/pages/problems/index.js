@@ -1,4 +1,6 @@
 // pages/problems/index.js - the problem library. Every row is a warm-up away.
+import fs from 'fs';
+import path from 'path';
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -16,6 +18,13 @@ const difficultyTone = {
   Hard: 'text-[#ffad99]'
 };
 const STATIC_FETCH_TIMEOUT_MS = 4000;
+const isStaticExport = process.env.CODEARENA_STATIC_EXPORT === '1';
+
+function readStaticProblems() {
+  const file = path.join(process.cwd(), 'data', 'generated', 'problems.json');
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
 
 function solvedEntries(data) {
   const list = data?.solvedProblems || data?.stats?.solvedProblems || [];
@@ -68,7 +77,7 @@ function ProblemsPage({ problems, totalCount }) {
       <Head>
         <title>Problem Library - CodeTrail</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://codearena.co/problems" />
+        <link rel="canonical" href={`${config.frontend_url}/problems`} />
       </Head>
       <Header />
 
@@ -175,29 +184,39 @@ function ProblemsPage({ problems, totalCount }) {
 
 export async function getStaticProps() {
   let problems = [];
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), STATIC_FETCH_TIMEOUT_MS);
-    const res = await fetch(`${config.backend_url}/api/problems?shuffle=false`, { signal: controller.signal });
-    clearTimeout(timeout);
-    const data = await res.json();
-    if (res.ok && data.success && Array.isArray(data.problems)) {
-      problems = data.problems.map(problem => ({
-        id: problem.id,
-        title: problem.title,
-        difficulty: problem.difficulty,
-        category: problem.category || '',
-        tags: Array.isArray(problem.tags) ? problem.tags : []
-      }));
+
+  if (isStaticExport) {
+    problems = readStaticProblems().map(problem => ({
+      id: problem.id,
+      title: problem.title,
+      difficulty: problem.difficulty,
+      category: problem.category || '',
+      tags: Array.isArray(problem.tags) ? problem.tags : []
+    }));
+  } else {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), STATIC_FETCH_TIMEOUT_MS);
+      const res = await fetch(`${config.backend_url}/api/problems?shuffle=false`, { signal: controller.signal });
+      clearTimeout(timeout);
+      const data = await res.json();
+      if (res.ok && data.success && Array.isArray(data.problems)) {
+        problems = data.problems.map(problem => ({
+          id: problem.id,
+          title: problem.title,
+          difficulty: problem.difficulty,
+          category: problem.category || '',
+          tags: Array.isArray(problem.tags) ? problem.tags : []
+        }));
+      }
+    } catch (error) {
+      console.warn('Problems API unavailable during static generation.', error.message);
     }
-  } catch (error) {
-    console.warn('Problems API unavailable during static generation.', error.message);
   }
 
-  return {
-    props: { problems, totalCount: problems.length },
-    revalidate: problems.length > 0 ? 300 : 60
-  };
+  const result = { props: { problems, totalCount: problems.length } };
+  if (!isStaticExport) result.revalidate = problems.length > 0 ? 300 : 60;
+  return result;
 }
 
 export default ProblemsPage;

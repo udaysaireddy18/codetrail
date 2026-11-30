@@ -18,6 +18,7 @@ import { FadeIn, CountUp } from '../components/ui/Motion';
 import { SkeletonPlayerCard } from '../components/Skeleton';
 import ErrorState from '../components/ErrorState';
 import { withRetry, classifyError, ErrorType } from '../utils/errorHandling';
+import { config } from '../config/env';
 import AvatarDisplay from '../components/ui/AvatarDisplay';
 
 // Rank tier calculation matching backend elo.js: muted, professional colors
@@ -144,7 +145,7 @@ function PlayersPage() {
       <Head>
         <title>Leaderboard - Top Coders | CodeTrail</title>
         <meta name="description" content="See the top competitive programmers on CodeTrail. Browse rankings by ELO rating, find players, and challenge them to coding battles." />
-        <link rel="canonical" href="https://codearena.co/players" />
+        <link rel="canonical" href={`${config.frontend_url}/players`} />
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

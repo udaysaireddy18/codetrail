@@ -6,6 +6,7 @@ import Logo from '../components/Logo';
 import { useRouter } from 'next/router';
 
 import { trackViewTerms } from '../utils/analytics';
+import { config } from '../config/env';
 
 export default function Terms() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export default function Terms() {
       <Head>
         <title>Terms of Service - CodeTrail</title>
         <meta name="description" content="Terms of Service for CodeTrail. Rules, guidelines, and legal terms for using our competitive coding platform." />
-        <link rel="canonical" href="https://codearena.co/terms" />
+        <link rel="canonical" href={`${config.frontend_url}/terms`} />
         <meta name="robots" content="index, follow" />
       </Head>
 

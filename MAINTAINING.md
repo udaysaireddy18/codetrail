@@ -26,6 +26,22 @@ A guide for maintainers: how the project fits together, how changes reach codear
 
 **`main` is production.** Merge only what you would deploy.
 
+## Static GitHub Pages preview
+
+`codetrail.udaysaireddy.dev` is deployed by `.github/workflows/deploy-pages.yml` from `main`. The workflow builds a static export of `frontend/` with `CODEARENA_STATIC_EXPORT=1` and publishes `frontend/out`. It generates `frontend/data/generated/problems.json` from the open problem set first, so problem pages exist without a server. Only player-facing problem data is written; hidden tests stay in the backend loader.
+
+This deployment is the frontend only. Accounts, login, sockets, battles, messages, saved progress on the server, and code execution need the Node backend on Railway or another host. API calls from this build point at `https://api.codetrail.udaysaireddy.dev`, which is intentionally not configured until a backend is deployed. The Academy, lesson checks and pages that do not need an API work normally.
+
+To test the static build locally:
+
+```
+node scripts/generate-static-problems.js
+cd frontend
+CODEARENA_STATIC_EXPORT=1 NEXT_PUBLIC_FRONTEND_URL=https://codetrail.udaysaireddy.dev NEXT_PUBLIC_BACKEND_URL=https://api.codetrail.udaysaireddy.dev npm run build
+```
+
+GitHub Pages must use the **GitHub Actions** source in the repository settings. A `CNAME` in `frontend/public/` keeps the custom domain attached to the artifact; there is no root `CNAME`, so Pages cannot fall back to rendering this repository's README.
+
 ## Before you merge a pull request
 
 - CI is green.

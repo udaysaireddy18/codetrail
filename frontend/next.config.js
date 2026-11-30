@@ -1,8 +1,13 @@
 const { withSentryConfig } = require('@sentry/nextjs');
 
+// GitHub Pages serves files only. The static build drops server-only features
+// and emits paths as directories so links such as /academy resolve to HTML.
+const isStaticExport = process.env.CODEARENA_STATIC_EXPORT === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  ...(isStaticExport ? { output: 'export', trailingSlash: true } : {}),
 
   // Allow LAN access in dev (phone testing via Wi-Fi). Production deploys ignore this.
   allowedDevOrigins: ['10.0.0.20', '127.0.0.1', 'localhost'],
@@ -17,84 +22,92 @@ const nextConfig = {
     pagesBufferLength: 2,
   },
 
-  // Server-side redirects (better for SEO than client-side)
-  async redirects() {
-    return [
-      {
-        source: '/practice',
-        has: [{ type: 'query', key: 'mode', value: 'prompting' }],
-        destination: '/prompt-practice?mode=prompting',
-        permanent: false,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.codearena.co' }],
-        destination: 'https://codearena.co/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'playcodearena.com' }],
-        destination: 'https://codearena.co/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.playcodearena.com' }],
-        destination: 'https://codearena.co/:path*',
-        permanent: true,
-      },
-      {
-        source: '/leaderboard',
-        destination: '/players',
-        permanent: true, // 301 redirect
-      },
-    ];
-  },
+  // Server-only routes. A static export has nowhere to run redirects, rewrites
+  // or custom headers, so it does not even declare them to Next.js.
+  ...(isStaticExport ? {} : {
+    // Server-side redirects (better for SEO than client-side)
+    async redirects() {
+      return [
+        {
+          source: '/practice',
+          has: [{ type: 'query', key: 'mode', value: 'prompting' }],
+          destination: '/prompt-practice?mode=prompting',
+          permanent: false,
+        },
+        {
+          source: '/:path*',
+          has: [{ type: 'host', value: 'www.codearena.co' }],
+          destination: 'https://codearena.co/:path*',
+          permanent: true,
+        },
+        {
+          source: '/:path*',
+          has: [{ type: 'host', value: 'playcodearena.com' }],
+          destination: 'https://codearena.co/:path*',
+          permanent: true,
+        },
+        {
+          source: '/:path*',
+          has: [{ type: 'host', value: 'www.playcodearena.com' }],
+          destination: 'https://codearena.co/:path*',
+          permanent: true,
+        },
+        {
+          source: '/leaderboard',
+          destination: '/players',
+          permanent: true, // 301 redirect
+        },
+      ];
+    },
 
-  // Rewrites for .well-known paths (AI discovery)
-  async rewrites() {
-    return [
-      {
-        source: '/.well-known/ai-plugin.json',
-        destination: '/api/.well-known/ai-plugin.json',
-      },
-      {
-        source: '/.well-known/security.txt',
-        destination: '/api/.well-known/security.txt',
-      },
-      {
-        source: '/openapi.json',
-        destination: '/api/openapi.json',
-      },
-    ];
-  },
+    // Rewrites for .well-known paths and the dynamic sitemap
+    async rewrites() {
+      return [
+        {
+          source: '/sitemap.xml',
+          destination: '/api/sitemap.xml',
+        },
+        {
+          source: '/.well-known/ai-plugin.json',
+          destination: '/api/.well-known/ai-plugin.json',
+        },
+        {
+          source: '/.well-known/security.txt',
+          destination: '/api/.well-known/security.txt',
+        },
+        {
+          source: '/openapi.json',
+          destination: '/api/openapi.json',
+        },
+      ];
+    },
 
-  // Headers for proper content types
-  async headers() {
-    return [
-      {
-        source: '/llms.txt',
-        headers: [
-          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
-          { key: 'Cache-Control', value: 'public, max-age=86400' },
-        ],
-      },
-      {
-        source: '/llms-full.txt',
-        headers: [
-          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
-          { key: 'Cache-Control', value: 'public, max-age=86400' },
-        ],
-      },
-      {
-        source: '/humans.txt',
-        headers: [
-          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
-        ],
-      },
-    ];
-  },
+    // Headers for proper content types
+    async headers() {
+      return [
+        {
+          source: '/llms.txt',
+          headers: [
+            { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+            { key: 'Cache-Control', value: 'public, max-age=86400' },
+          ],
+        },
+        {
+          source: '/llms-full.txt',
+          headers: [
+            { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+            { key: 'Cache-Control', value: 'public, max-age=86400' },
+          ],
+        },
+        {
+          source: '/humans.txt',
+          headers: [
+            { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          ],
+        },
+      ];
+    },
+  }),
 };
 
 // Sentry configuration options

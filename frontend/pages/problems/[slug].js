@@ -1,4 +1,6 @@
 // pages/problems/[slug].js - one problem, statically rendered for search and sharing
+import fs from 'fs';
+import path from 'path';
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -14,6 +16,13 @@ const difficultyTone = {
   Medium: 'text-warning',
   Hard: 'text-error-light'
 };
+const isStaticExport = process.env.CODEARENA_STATIC_EXPORT === '1';
+
+function readStaticProblems() {
+  const file = path.join(process.cwd(), 'data', 'generated', 'problems.json');
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
 
 function ProblemPage({ problem }) {
   const { token } = useAuth();
@@ -40,7 +49,7 @@ function ProblemPage({ problem }) {
       <Head>
         <title>{`${problem.title} - CodeTrail`}</title>
         <meta name="description" content={`${problem.title} (${problem.difficulty}). ${summary.slice(0, 150)}`} />
-        <link rel="canonical" href={`https://codearena.co/problems/${problem.id}`} />
+        <link rel="canonical" href={`${config.frontend_url}/problems/${problem.id}`} />
       </Head>
       <Header />
 
@@ -114,11 +123,22 @@ function ProblemPage({ problem }) {
 }
 
 export async function getStaticPaths() {
+  if (isStaticExport) {
+    // GitHub Pages has no server to render fallback paths, so export them all.
+    const paths = readStaticProblems().map(problem => ({ params: { slug: problem.id } }));
+    return { paths, fallback: false };
+  }
+
   // Rendered on first request and cached, so new problems need no rebuild.
   return { paths: [], fallback: 'blocking' };
 }
 
 export async function getStaticProps({ params }) {
+  if (isStaticExport) {
+    const problem = readStaticProblems().find(item => item.id === params.slug);
+    return problem ? { props: { problem } } : { notFound: true };
+  }
+
   try {
     let res;
     for (let attempt = 0; attempt < 3; attempt++) {

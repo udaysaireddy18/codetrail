@@ -8,6 +8,7 @@ import { withAuth } from '../components/withAuth'
 import { useAuth } from '../contexts/AuthContext'
 import { modesForPage, modesForPageMore } from '../lib/modes'
 import { trackViewModes, trackSelectGameMode } from '../utils/analytics'
+import { config } from '../config/env'
 
 const presentation = {
   practice: { category: 'Solo', description: 'Work through coding problems or prompt exercises. Run tests, keep your drafts, and learn at your own pace.', tags: ['Coding & prompting', 'At your pace'], action: 'Start practicing', accent: 'text-primary-400', featured: true },
@@ -82,7 +83,7 @@ function GameModes() {
       <Head>
         <title>Game Modes - CodeTrail</title>
         <meta name="description" content="Choose solo coding and prompt practice, bot battles, multiplayer matches, tournaments, or CreatorArena." />
-        <link rel="canonical" href="https://codearena.co/modes" />
+        <link rel="canonical" href={`${config.frontend_url}/modes`} />
       </Head>
       <header className="border-b border-surface-800">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6" aria-label="Page navigation">

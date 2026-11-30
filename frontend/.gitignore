@@ -4,3 +4,6 @@ playwright-report/
 playwright/.cache/
 e2e/screenshots/
 .vercel
+
+# Generated at build time from the open problem set
+data/generated/

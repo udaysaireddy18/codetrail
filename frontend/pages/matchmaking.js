@@ -137,7 +137,7 @@ function Matchmaking() {
       <Head>
         <title>Quick Match - CodeTrail</title>
         <meta name="description" content="Find an opponent in seconds and battle in real-time coding competition. Compete head-to-head with developers at your skill level." />
-        <link rel="canonical" href="https://codearena.co/matchmaking" />
+        <link rel="canonical" href={`${config.frontend_url}/matchmaking`} />
       </Head>
 
       <div className="min-h-screen bg-surface-950 text-white">

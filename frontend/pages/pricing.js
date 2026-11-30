@@ -4,6 +4,7 @@ import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import Logo from '../components/Logo'
 import Button from '../components/ui/Button'
 import { useAuth } from '../contexts/AuthContext'
+import { config } from '../config/env'
 
 const freeFeatures = [
   'Coding and prompt battles with friends, strangers, and bots',
@@ -25,7 +26,7 @@ export default function PricingPage() {
           name="description"
           content="CodeTrail is free, including coding practice, battles, rankings, tournaments, and a daily CreatorArena AI allowance."
         />
-        <link rel="canonical" href="https://codearena.co/pricing" />
+        <link rel="canonical" href={`${config.frontend_url}/pricing`} />
       </Head>
 
       <main className="min-h-screen bg-surface-950 text-white">

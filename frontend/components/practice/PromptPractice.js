@@ -209,7 +209,7 @@ export default function PromptPractice() {
       <Head>
         <title>Prompt Warm-up - CodeTrail</title>
         <meta name="description" content="Practice writing prompts against clear targets and see how the output scores." />
-        <link rel="canonical" href="https://codearena.co/practice?mode=prompting" />
+        <link rel="canonical" href={`${config.frontend_url}/practice?mode=prompting`} />
       </Head>
       <Header />
 

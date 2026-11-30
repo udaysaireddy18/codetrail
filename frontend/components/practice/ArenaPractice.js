@@ -592,7 +592,7 @@ export default function ArenaPractice() {
       <Head>
         <title>Warm-up - CodeTrail</title>
         <meta name="description" content="Quick coding warm-ups between battles. Pick a problem, run the tests, keep your streak alive." />
-        <link rel="canonical" href="https://codearena.co/practice" />
+        <link rel="canonical" href={`${config.frontend_url}/practice`} />
       </Head>
       <Header />
 

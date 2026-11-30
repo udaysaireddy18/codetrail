@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { Cookie } from 'lucide-react';
 import { trackViewPrivacy } from '../utils/analytics';
 import { useCookieConsent } from '../contexts/CookieConsentContext';
+import { config } from '../config/env';
 
 export default function Privacy() {
   const router = useRouter();
@@ -24,7 +25,7 @@ export default function Privacy() {
       <Head>
         <title>Privacy Policy - CodeTrail</title>
         <meta name="description" content="Privacy Policy for CodeTrail. Learn how we collect, use, and protect your personal information and coding data." />
-        <link rel="canonical" href="https://codearena.co/privacy" />
+        <link rel="canonical" href={`${config.frontend_url}/privacy`} />
         <meta name="robots" content="index, follow" />
       </Head>
 
@@ -46,7 +47,7 @@ export default function Privacy() {
               <section className="bg-surface-800/50 border border-surface-700 rounded-lg p-6">
                 <h2 className="text-2xl font-bold mb-4">Introduction</h2>
                 <p className="text-surface-300 leading-relaxed">
-                  CodeTrail ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services at codearena.co (the "Service").
+                  CodeTrail ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services at {config.frontend_url} (the "Service").
                 </p>
                 <p className="text-surface-300 leading-relaxed mt-4">
                   By using the service, you agree to the collection and use of information in accordance with this policy.

@@ -4,6 +4,7 @@ import { Code2, Gamepad2, MessageSquare, Swords, Users, Wand2 } from 'lucide-rea
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { config } from '../config/env';
 
 const pillars = [
   { title: 'Practice coding', description: 'Solve real problems, run tests, explore edge cases, and build a visible history of progress.', Icon: Code2 },
@@ -20,7 +21,7 @@ export default function About() {
       <Head>
         <title>About CodeTrail | Practice, Compete, Create</title>
         <meta name="description" content="CodeTrail is a developer community for coding and prompt practice, live battles, tournaments, friends, and community-created games." />
-        <link rel="canonical" href="https://codearena.co/about" />
+        <link rel="canonical" href={`${config.frontend_url}/about`} />
       </Head>
       <Header />
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">

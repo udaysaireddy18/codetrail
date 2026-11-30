@@ -54,7 +54,15 @@ export const environments = {
   development: 'development'
 };
 
-const defaultProdBackendUrl = 'https://api.codearena.co'
+// The static GitHub Pages build has no server. Keep API calls on a CodeTrail
+// host instead of falling back to the public upstream API when no override is set.
+const isStaticExport = process.env.CODEARENA_STATIC_EXPORT === '1' || process.env.NEXT_PUBLIC_STATIC_EXPORT === '1'
+const defaultProdBackendUrl = isStaticExport
+  ? 'https://api.codetrail.udaysaireddy.dev'
+  : 'https://api.codearena.co'
+const defaultProdFrontendUrl = isStaticExport
+  ? 'https://codetrail.udaysaireddy.dev'
+  : 'https://codearena.co'
 const defaultLocalBackendUrl = 'http://localhost:3001'
 
 const defaultBackendUrl =
@@ -62,7 +70,7 @@ const defaultBackendUrl =
     ? defaultProdBackendUrl
     : defaultLocalBackendUrl
 
-/** True when the browser tab is clearly local dev (not codearena.co / Vercel). */
+/** True when the browser tab is clearly local dev, not a hosted deployment. */
 function isBrowserLocalHost() {
   if (typeof window === 'undefined') return false
   const h = window.location.hostname
@@ -82,7 +90,7 @@ function resolveFrontendUrl() {
   }
   if (rawFrontendUrl) return rawFrontendUrl
   return environment === environments.production
-    ? 'https://codearena.co'
+    ? defaultProdFrontendUrl
     : 'http://localhost:3000'
 }
 

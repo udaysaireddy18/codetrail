@@ -1,7 +1,7 @@
 // pages/sitemap.xml.js - Dynamic sitemap generator
-import { config } from '../config/env';
+import { config } from '../../config/env';
 
-const SITE_URL = 'https://codearena.co';
+const SITE_URL = config.frontend_url;
 
 function generateSiteMap(problems, profiles) {
   const today = new Date().toISOString().split('T')[0];
@@ -21,6 +21,12 @@ function generateSiteMap(problems, profiles) {
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/academy</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>${SITE_URL}/problems</loc>
@@ -93,11 +99,12 @@ function generateSiteMap(problems, profiles) {
 </urlset>`;
 }
 
-function SiteMap() {
-  // getServerSideProps will handle the response
-}
+export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).end();
+  }
 
-export async function getServerSideProps({ res }) {
   try {
     // Fetch all problem IDs and profile usernames from the backend in parallel
     const [problemsResponse, profilesResponse] = await Promise.all([
@@ -111,30 +118,12 @@ export async function getServerSideProps({ res }) {
     const problems = problemsData.success ? problemsData.problems : [];
     const profiles = profilesData.success ? profilesData.usernames : [];
 
-    // Generate the XML sitemap
-    const sitemap = generateSiteMap(problems, profiles);
-
     res.setHeader('Content-Type', 'text/xml');
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-    res.write(sitemap);
-    res.end();
-
-    return {
-      props: {}
-    };
+    return res.send(generateSiteMap(problems, profiles));
   } catch (error) {
     console.error('Sitemap generation error:', error);
-
-    // Return a basic sitemap if the API fails
-    const basicSitemap = generateSiteMap([], []);
     res.setHeader('Content-Type', 'text/xml');
-    res.write(basicSitemap);
-    res.end();
-
-    return {
-      props: {}
-    };
+    return res.send(generateSiteMap([], []));
   }
 }
-
-export default SiteMap;

@@ -91,7 +91,7 @@ export default function Home() {
       <Head>
         <title>CodeTrail - Practice, Battle, and Build Together</title>
         <meta name="description" content="Practice coding and prompting, battle developers live, challenge friends, climb rankings, and create community coding games on CodeTrail." />
-        <link rel="canonical" href="https://codearena.co" />
+        <link rel="canonical" href={config.frontend_url} />
       </Head>
 
       <div className="min-h-screen min-h-[100dvh] overflow-x-hidden bg-surface-900 text-white">

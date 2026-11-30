@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, Clock, Code2, Lock, Play, RotateCcw, Sparkles } from 'lucide-react';
 import Header from '../components/Header';
+import { config } from '../config/env';
 import { ACADEMY_LANGUAGES, checkpointFor, lessonsFor } from '../data/academyContent';
 import { getLanguageDisplayName } from '../utils/languages';
 
@@ -124,7 +125,7 @@ export default function Academy() {
       <Head>
         <title>Code Academy - Learn to Code - CodeTrail</title>
         <meta name="description" content="Learn Java, JavaScript, Python, and TypeScript from the basics with real examples and level checks." />
-        <link rel="canonical" href="https://codearena.co/academy" />
+        <link rel="canonical" href={`${config.frontend_url}/academy`} />
       </Head>
       <Header />
 
