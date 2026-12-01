@@ -43,9 +43,9 @@ test('signed-in members still go directly to their dashboard', () => {
   expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
 })
 
-test('does not show the public homepage while authentication is loading', () => {
+test('shows the public homepage while authentication is loading', () => {
   mockAuth.loading = true
   render(<Home />)
   expect(mockRouter.replace).not.toHaveBeenCalled()
-  expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
 })

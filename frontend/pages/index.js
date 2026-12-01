@@ -82,7 +82,9 @@ export default function Home() {
     }
   };
 
-  if (authLoading || isAuthenticated) {
+  // This static deployment has no working accounts, so show the landing page
+  // while auth state loads instead of shipping an empty first paint.
+  if (isAuthenticated) {
     return <div className="min-h-screen min-h-[100dvh] bg-surface-900" />;
   }
 
